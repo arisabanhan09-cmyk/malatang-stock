@@ -1,791 +1,2781 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบจัดการสต็อกร้านหม่าล่าทั่ง</title>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<style>
-:root{--red:#e63946;--blue:#457b9d;--green:#2a9d8f;--line:#dee2e6}
-*{box-sizing:border-box}
-body{margin:0;padding:10px;background:#f8f9fa;color:#212529;font-family:"Segoe UI",Tahoma,sans-serif}
-.container{max-width:1400px;margin:auto;padding:15px;background:#fff;border-radius:14px;box-shadow:0 4px 18px #0000000d}
-.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid var(--line)}
-h1{margin:0;color:var(--red);font-size:1.25rem}
-h3{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #f1f1f1;color:var(--blue);font-size:1.05rem}
-input,select,button{font:inherit}
-input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:#fff}
-button{cursor:pointer}
-.user{display:flex;align-items:center;gap:7px;padding:7px 10px;background:#e9ecef;border-radius:20px}
-.user strong{color:var(--blue)}
-.date-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
-.date-row input{width:auto}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid var(--line)}
-.tab-btn{padding:9px 12px;border:0;border-radius:7px;background:#e9ecef;color:#495057;font-weight:bold}
-.tab-btn.active{background:var(--blue);color:#fff}
-.tab{display:none}.tab.active{display:block}
-.card{padding:14px;margin-bottom:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.filters,.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
-.filters{padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8f9fa}
-.filter-group{display:flex;flex-direction:column;gap:4px}
-.filter-group label{font-size:.82rem;font-weight:bold;color:#495057}
-.table-wrap{width:100%;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:.82rem;white-space:nowrap}
-th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
-th{background:#f1faee;color:#1d3557}
-.category-row td{text-align:left;background:#e9ecef;font-weight:bold}
-.actions,.pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
-.btn{display:inline-flex;justify-content:center;align-items:center;padding:9px 12px;border:0;border-radius:7px;background:var(--green);color:#fff;font-weight:bold}
-.btn-blue{background:var(--blue)}.btn-red{background:var(--red)}.btn-orange{background:#f39c12}.btn-gray{background:#6c757d}.btn-green{background:#238636}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.small-input{width:76px;text-align:center;padding:6px}
-.item-img{width:40px;height:40px;object-fit:cover;border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.badge-low,.badge-ok{display:inline-block;padding:4px 7px;border-radius:6px;font-size:.75rem;font-weight:bold}
-.badge-low{background:#ffe3e3;color:#c92a3b}.badge-ok{background:#e6fcf5;color:#0ca678}
-.note{font-size:.84rem;color:#6c757d}
-#loading,#loginOverlay,#imageModal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#loading{z-index:9999;background:#ffffffed;color:var(--blue);font-weight:bold}
-#loginOverlay{display:none;z-index:10000;padding:15px;background:#000b}
-.login-card,.modal-card{width:min(100%,400px);padding:22px;border-radius:12px;background:#fff;box-shadow:0 8px 30px #0004}
-.login-card{text-align:center}
-#imageModal{display:none;z-index:10001;padding:15px;background:#000c}
-.modal-card{position:relative;text-align:center}
-.modal-card img{max-width:100%;max-height:55vh;object-fit:contain}
-.modal-close{position:absolute;top:5px;right:10px;border:0;background:none;font-size:1.6rem}
-.chip{display:inline-block;margin:3px;padding:4px 8px;border-radius:5px;background:#e9ecef}
-@media(max-width:600px){body{padding:5px}.container{padding:10px}h1{font-size:1.05rem}.tab-btn{flex:1 1 40%;font-size:.8rem}.filters,.form-grid{grid-template-columns:1fr}}
-</style>
-</head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบคีย์ภาษีและจัดการพาร์ทเนอร์ (Excel Tax Keying System)</title>
+  <!-- SheetJS for Excel (.xlsx / .csv) Import & Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #d0d7de;
+      --grid-border: #333333;
+      --ink: #111827;
+      --muted: #4b5563;
+      --brand: #15803d;
+      --brand-hover: #166534;
+      --brand-ink: #ffffff;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --excel-header-bg: #b7d7a8;
+      --excel-header-text: #c00000;
+      --excel-col-bg: #ffffff;
+      --excel-row-hover: #f0f7ff;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --font: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    /* Top App Shell */
+    .app-topbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #0f172a;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Store Selector Bar */
+    .store-selector-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+
+    .store-selector-bar label {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .store-select {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 10px;
+      min-width: 210px;
+      cursor: pointer;
+    }
+
+    .store-select:focus {
+      outline: 2px solid #38bdf8;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    .firebase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .status-dot.connected {
+      background: #16a34a;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-dark {
+      background: #334155;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .btn-dark:hover {
+      background: #475569;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .input, .select {
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .input:focus, .select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Action Toolbar above Excel Sheet */
+    .sheet-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Quick Entry Card (คีย์ข้อมูลด่วน + ค้นหาพาร์ทเนอร์อัตโนมัติ) */
+    .quick-entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quick-entry-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .quick-entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Partner Autocomplete Dropdown */
+    .autocomplete-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 2px;
+      display: none;
+    }
+
+    .autocomplete-dropdown.open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.highlighted {
+      background: #eff6ff;
+    }
+
+    .autocomplete-item-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .autocomplete-item-tax {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    /* EXCEL SHEET TABLE DESIGN (Matches Uploaded Screenshot) */
+    .excel-sheet-wrapper {
+      background: #ffffff;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid var(--grid-border);
+      font-family: var(--font);
+      background: #ffffff;
+      min-width: 820px;
+    }
+
+    .excel-table th,
+    .excel-table td {
+      border: 1px solid var(--grid-border);
+      padding: 8px 12px;
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    .excel-table.compact th,
+    .excel-table.compact td {
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+
+    .excel-table.spacious th,
+    .excel-table.spacious td {
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+
+    /* Top Banner Row like "ยอดซื้อเดือน กันยายน 2569" */
+    .excel-banner-cell {
+      background: var(--excel-header-bg);
+      color: var(--excel-header-text);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .excel-banner-title-input {
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--excel-header-text);
+      background: transparent;
+      border: 1px dashed transparent;
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .excel-banner-title-input:hover,
+    .excel-banner-title-input:focus {
+      border-color: rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+      cursor: text;
+    }
+
+    .excel-manage-header-cell {
+      background: #ffffff;
+      color: #4b5563;
+      font-weight: 600;
+      text-align: center;
+      font-size: 14px;
+      width: 110px;
+    }
+
+    /* Column Header Row */
+    .excel-col-header th {
+      background: var(--excel-col-bg);
+      color: #000000;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      position: relative;
+      user-select: none;
+    }
+
+    .col-header-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .col-header-inner:hover {
+      color: var(--accent);
+    }
+
+    /* Data Rows */
+    .excel-table tbody tr:hover {
+      background: var(--excel-row-hover);
+    }
+
+    .excel-table.striped tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .excel-table.striped tbody tr:nth-child(even):hover {
+      background: var(--excel-row-hover);
+    }
+
+    .cell-center {
+      text-align: center;
+    }
+
+    .cell-left {
+      text-align: left;
+    }
+
+    .cell-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Action Links inside last column matching screenshot: blue "แก้ไข" and red "ลบ" */
+    .action-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .link-edit {
+      color: #2563eb;
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .link-edit:hover {
+      text-decoration: underline;
+    }
+
+    .link-delete {
+      color: #dc2626;
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .link-delete:hover {
+      text-decoration: underline;
+    }
+
+    /* Summary Footer Row in Excel Table */
+    .excel-tfoot td {
+      background: #f8fafc;
+      font-weight: 700;
+      border-top: 2px solid var(--grid-border);
+    }
+
+    /* Inline Editing Input */
+    .inline-edit-input {
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 4px 6px;
+      border: 1.5px solid var(--accent);
+      border-radius: 4px;
+      width: 100%;
+      background: #ffffff;
+    }
+
+    /* Cards & Layout for Partners / Firebase / Customization */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0 0;
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Column Manager List */
+    .col-manager-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .col-manager-item {
+      display: grid;
+      grid-template-columns: 36px 1fr 130px 110px auto;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-subtle);
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    /* Code Block for Firebase Schema */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .theme-swatch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-swatch {
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-swatch.active {
+      border-color: #111827;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .col-manager-item {
+        grid-template-columns: 1fr;
+      }
+      .app-topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
 
-<div id="loading">กำลังโหลดข้อมูล...</div>
-<div id="loginOverlay">
-  <div class="login-card">
-    <h3>เข้าสู่ระบบ</h3>
-    <p class="note">กรอกชื่อผู้ใช้งานเพื่อบันทึกประวัติ</p>
-    <input id="usernameInput" placeholder="ชื่อของคุณ" onkeydown="if(event.key==='Enter')login()">
-    <button class="btn btn-blue" style="width:100%" onclick="login()">เข้าสู่ระบบ</button>
-  </div>
-</div>
-<div id="imageModal" onclick="closeImage()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="closeImage()">×</button>
-    <h3 id="imageTitle"></h3><img id="imagePreview" alt="รูปสินค้า">
-    <p id="imageDetails" class="note"></p>
-  </div>
-</div>
+  <!-- Topbar with Store/Client Selector for Accounting/Tax Entry Service -->
+  <header class="app-topbar">
+    <div class="brand-group">
+      <div class="brand-logo">ภาษี</div>
+      <div>
+        <h1 class="brand-title">ระบบรับงานคีย์ภาษี & จัดการพาร์ทเนอร์ (Excel Tax Keying)</h1>
+        <p class="brand-subtitle">แสดงผลรูปแบบตาราง Excel ปรับโครงสร้างหัวข้อ ค้นหาพาร์ทเนอร์ นำเข้า-ส่งออก Excel และเชื่อมต่อ Firebase</p>
+      </div>
+    </div>
 
-<div class="container">
-  <header class="header">
-    <h1>🔥 ระบบจัดการสต็อกร้านหม่าล่าทั่ง</h1>
-    <div class="user">ผู้ใช้งาน: <strong id="displayUser">-</strong>
-      <button class="btn btn-gray" style="padding:5px 8px" onclick="logout()">เปลี่ยนชื่อ</button>
+    <div class="store-selector-bar">
+      <label for="activeStoreSelect">ร้านค้าที่กำลังคีย์ข้อมูล:</label>
+      <select id="activeStoreSelect" class="store-select" aria-label="เลือกร้านค้าที่ต้องการคีย์ภาษี"></select>
+      <button type="button" class="btn btn-sm btn-dark" id="btnManageStores" title="เพิ่ม/แก้ไข/ลบร้านค้าที่รับงาน">
+        จัดการร้านค้า
+      </button>
     </div>
   </header>
-  <div class="date-row">
-    <label for="recordDate">วันที่ทำรายการ:</label>
-    <input id="recordDate" type="date" onchange="changeDate()">
-    <span id="historyStatus" class="note" style="display:none;color:#e63946">กำลังดูข้อมูลย้อนหลัง</span>
-  </div>
 
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('dashboard',this)">📊 แดชบอร์ด</button>
-    <button class="tab-btn" onclick="switchTab('stockCheck',this)">🔎 เช็คสต็อก</button>
-    <button class="tab-btn" onclick="switchTab('orders',this)">🛒 สั่งซื้อ</button>
-    <button class="tab-btn" onclick="switchTab('daily',this)">📝 บันทึกประจำวัน</button>
-    <button class="tab-btn" onclick="switchTab('manage',this)">⚙️ จัดการสินค้า</button>
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs" aria-label="เมนูหลัก">
+    <div class="tab-list">
+      <button type="button" class="tab-btn active" data-tab="sheetView">
+        ตารางคีย์ภาษี (Excel View)
+      </button>
+      <button type="button" class="tab-btn" data-tab="partnerView">
+        จัดการพาร์ทเนอร์ (<span id="partnerCountText">0</span>)
+      </button>
+      <button type="button" class="tab-btn" data-tab="firebaseView">
+        โครงสร้างและเชื่อมต่อ Firebase
+      </button>
+    </div>
+
+    <button type="button" class="firebase-pill" id="btnFirebaseStatusPill" title="คลิกเพื่อตั้งค่าการเชื่อมต่อ Firebase">
+      <span class="status-dot" id="firebaseStatusDot"></span>
+      <span id="firebaseStatusLabel">โหมดบันทึกในเครื่อง (พร้อมเชื่อม Firebase)</span>
+    </button>
   </nav>
 
-  <section id="dashboard" class="tab active">
-    <div class="card">
-      <h3>📊 แดชบอร์ดสินค้า</h3>
-      <div class="filters">
-        <div class="filter-group"><label>ค้นหา</label><input id="dashSearch" oninput="scheduleRender('dashboard')" placeholder="ชื่อหรือรหัส"></div>
-        <div class="filter-group"><label>แหล่งซื้อ</label><select id="dashSupplier" onchange="resetPage('dashboard')"></select></div>
-        <div class="filter-group"><label>วันสั่งซื้อ</label><select id="dashDay" onchange="resetPage('dashboard')"></select></div>
+  <main class="container">
+
+    <!-- ==================== VIEW 1: EXCEL TAX KEYING TABLE ==================== -->
+    <section id="sheetView" class="view-panel active">
+
+      <!-- Toolbar: Customize Table, Import Excel, Export Excel, Search Filter -->
+      <div class="sheet-toolbar">
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-secondary" id="btnCustomizeTable">
+            ปรับรูปแบบตาราง / เปลี่ยนหัวข้อคอลัมน์
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnOpenImportModal">
+            นำเข้าข้อมูล Excel ที่เคยคีย์ไว้ (.xlsx / .csv / วางข้อมูล)
+          </button>
+          <button type="button" class="btn btn-primary" id="btnExportExcel">
+            Export Excel (.xlsx)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnCopyTableClipboard">
+            คัดลอกตารางวางใน Excel
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="monthFilterSelect" style="font-size: 13px; font-weight: 600; color: var(--muted);">แสดงเดือน:</label>
+          <select id="monthFilterSelect" class="select" style="width: 185px; font-size: 13px; padding: 5px 8px;"></select>
+          <input type="search" id="sheetSearchInput" class="input" style="width: 230px;" placeholder="ค้นหาในตาราง (ชื่อ, เลขภาษี, Invoice)...">
+        </div>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>รูป</th><th>รหัส</th><th>สินค้า</th><th>หมวดหมู่</th><th>แหล่งซื้อ</th><th>วันสั่ง</th><th>หน่วย</th><th>คงเหลือ</th><th>ใช้ 7 วัน</th><th>เฉลี่ย/วัน</th><th>หมายเหตุ</th><th>สถานะ</th></tr></thead>
-        <tbody id="dashBody"></tbody>
-      </table></div>
-      <div id="dashPages" class="pagination"></div>
-      <div class="actions"><button class="btn btn-orange" onclick="exportStockCsv()">ส่งออกสต็อก CSV</button></div>
+
+      <!-- Fast Keying Form with Live Partner Lookup (Name or Tax ID) -->
+      <div class="quick-entry-card">
+        <div class="quick-entry-header">
+          <h2 class="quick-entry-title">
+            <span id="entryFormModeTitle">คีย์รายการภาษีใหม่เข้าตาราง</span>
+          </h2>
+          <span style="font-size: 12px; color: var(--muted);">
+            พิมพ์ชื่อร้านหรือเลขผู้เสียภาษีเพื่อดึงข้อมูลพาร์ทเนอร์อัตโนมัติ (หรือดับเบิลคลิกที่ช่องในตารางเพื่อแก้ไขโดยตรง)
+          </span>
+        </div>
+
+        <form id="quickEntryForm" autocomplete="off">
+          <div class="quick-entry-grid" id="dynamicEntryInputs">
+            <!-- Dynamically rendered inputs matching current active columns -->
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px;">
+            <button type="button" class="btn btn-secondary" id="btnCancelEditRow" style="display: none;">
+              ยกเลิกการแก้ไข
+            </button>
+            <button type="submit" class="btn btn-accent" id="btnSubmitRow">
+              + เพิ่มรายการลงตาราง (Enter)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- EXCEL-STYLE TABLE CONTAINER -->
+      <div class="excel-sheet-wrapper">
+        <table class="excel-table" id="excelTaxTable">
+          <thead>
+            <!-- Top Banner Row matching screenshot: "ยอดซื้อเดือน กันยายน 2569" | "จัดการ" -->
+            <tr>
+              <th id="excelBannerCell" class="excel-banner-cell" colspan="6">
+                <input
+                  type="text"
+                  id="bannerTitleInput"
+                  class="excel-banner-title-input"
+                  value="ยอดซื้อเดือน กันยายน 2569"
+                  title="คลิกเพื่อเปลี่ยนหัวข้อตาราง"
+                  aria-label="หัวข้อตารางภาษี"
+                >
+              </th>
+              <th class="excel-manage-header-cell">จัดการ</th>
+            </tr>
+            <!-- Column Headers Row -->
+            <tr class="excel-col-header" id="excelColHeaderRow">
+              <!-- Populated dynamically based on customizable columns -->
+            </tr>
+          </thead>
+          <tbody id="excelTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+          <tfoot class="excel-tfoot" id="excelTableFoot">
+            <!-- Populated dynamically with sum of numeric columns -->
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PARTNER DIRECTORY MANAGEMENT ==================== -->
+    <section id="partnerView" class="view-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">ระบบจัดการพาร์ทเนอร์ (ผู้ขาย / คู่ค้า)</h2>
+            <p class="section-desc">เพิ่ม แก้ไข ลบ พาร์ทเนอร์ และค้นหาจากชื่อหรือเลขประจำตัวผู้เสียภาษี เพื่อใช้ดึงข้อมูลอัตโนมัติขณะคีย์ภาษี</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="search" id="partnerSearchInput" class="input" style="width: 280px;" placeholder="ค้นหาชื่อพาร์ทเนอร์ หรือ เลขผู้เสียภาษี...">
+          </div>
+        </div>
+
+        <!-- Add / Edit Partner Form -->
+        <form id="partnerForm" style="background: var(--surface-subtle); padding: 14px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px;">
+          <input type="hidden" id="partnerEditId" value="">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end;">
+            <div class="field-group">
+              <label for="partnerNameInput">ชื่อพาร์ทเนอร์ / บริษัท / ร้านค้า *</label>
+              <input type="text" id="partnerNameInput" class="input" required placeholder="เช่น บริษัท ซีพีเอฟ โกลบอล ฟู้ด โซลูชั่น จำกัด (มหาชน)">
+            </div>
+            <div class="field-group">
+              <label for="partnerTaxIdInput">เลขผู้เสียภาษี (Tax ID) *</label>
+              <input type="text" id="partnerTaxIdInput" class="input" required placeholder="เช่น ID#0107566000135 หรือ 0107566000135">
+            </div>
+            <div class="field-group">
+              <label for="partnerBranchInput">สาขา / หมายเหตุ (ถ้ามี)</label>
+              <input type="text" id="partnerBranchInput" class="input" placeholder="เช่น สำนักงานใหญ่ / สาขาที่ 00001">
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="submit" class="btn btn-primary" id="btnSavePartner">
+                + บันทึกพาร์ทเนอร์
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnCancelPartnerEdit" style="display: none;">
+                ยกเลิก
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Partner Table -->
+        <div style="overflow-x: auto;">
+          <table class="excel-table" style="min-width: 680px;">
+            <thead>
+              <tr class="excel-col-header">
+                <th style="width: 70px;">ลำดับ</th>
+                <th>ชื่อพาร์ทเนอร์ / รายการ</th>
+                <th style="width: 220px;">เลขผู้เสียภาษี</th>
+                <th style="width: 180px;">สาขา / หมายเหตุ</th>
+                <th style="width: 150px;">แก้ไข/ลบ</th>
+              </tr>
+            </thead>
+            <tbody id="partnerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FIREBASE STRUCTURE & CONNECTION ==================== -->
+    <section id="firebaseView" class="view-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">การตั้งค่าเชื่อมต่อ Firebase Firestore และโครงสร้างฐานข้อมูล</h2>
+            <p class="section-desc">วางโครงสร้างฐานข้อมูลสำหรับเก็บข้อมูลแยกตามร้านค้าที่รับคีย์ข้อมูล (`stores`), พาร์ทเนอร์ (`partners`), และรายการภาษี (`tax_entries`)</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-primary" id="btnSyncToFirebase">
+              ซิงค์ข้อมูลขึ้น Firebase ทันที
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnPullFromFirebase">
+              ดึงข้อมูลล่าสุดจาก Firebase
+            </button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+          <!-- Firebase Config Form -->
+          <div>
+            <h3 style="font-size: 16px; margin-top: 0;">1. ตั้งค่า Firebase Configuration (Web SDK / REST)</h3>
+            <form id="firebaseConfigForm" style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="field-group">
+                <label for="fbProjectId">Project ID *</label>
+                <input type="text" id="fbProjectId" class="input" placeholder="เช่น my-tax-accounting-app">
+              </div>
+              <div class="field-group">
+                <label for="fbApiKey">Web API Key *</label>
+                <input type="text" id="fbApiKey" class="input" placeholder="AIzaSy...">
+              </div>
+              <div class="field-group">
+                <label for="fbAuthDomain">Auth Domain</label>
+                <input type="text" id="fbAuthDomain" class="input" placeholder="my-tax-accounting-app.firebaseapp.com">
+              </div>
+              <div class="field-group">
+                <label for="fbAppId">App ID</label>
+                <input type="text" id="fbAppId" class="input" placeholder="1:1234567890:web:abcdef123456">
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-accent">บันทึกและเชื่อมต่อ Firebase</button>
+                <button type="button" class="btn btn-secondary" id="btnDisconnectFirebase">สลับกลับโหมด Local</button>
+              </div>
+              <div id="firebaseConnectMessage" style="font-size: 13px; color: var(--muted); margin-top: 4px;"></div>
+            </form>
+          </div>
+
+          <!-- Firestore Data Model Blueprint -->
+          <div>
+            <h3 style="font-size: 16px; margin-top: 0;">2. โครงสร้าง Collections ใน Cloud Firestore</h3>
+            <pre class="code-block" id="firebaseSchemaPreview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: CUSTOMIZE TABLE & COLUMNS ==================== -->
+  <div class="modal-backdrop" id="customizeTableModal" role="dialog" aria-modal="true" aria-labelledby="customizeModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="customizeModalTitle">ปรับแต่งรูปแบบตารางและเปลี่ยนหัวข้อคอลัมน์</h3>
+        <button type="button" class="btn btn-sm btn-secondary" data-close-modal="customizeTableModal">ปิด</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="modalBannerTitle">หัวข้อหลักของตาราง (แถบด้านบน)</label>
+          <input type="text" id="modalBannerTitle" class="input" placeholder="เช่น ยอดซื้อเดือน กันยายน 2569">
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px;">
+          <div class="field-group">
+            <label>โทนสีแถบหัวตาราง (Excel Theme)</label>
+            <div class="theme-swatch-group" id="themeSwatchGroup">
+              <button type="button" class="theme-swatch active" data-bg="#b7d7a8" data-text="#c00000" style="background:#b7d7a8; color:#c00000;">เขียว-แดง (ต้นฉบับ)</button>
+              <button type="button" class="theme-swatch" data-bg="#cfe2f3" data-text="#0b5394" style="background:#cfe2f3; color:#0b5394;">ฟ้า Excel</button>
+              <button type="button" class="theme-swatch" data-bg="#ffe599" data-text="#7f6000" style="background:#ffe599; color:#7f6000;">เหลืองทอง</button>
+              <button type="button" class="theme-swatch" data-bg="#e2e8f0" data-text="#0f172a" style="background:#e2e8f0; color:#0f172a;">เทาทางการ</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="tableDensitySelect">ขนาดความสูงแถวและลายตาราง</label>
+            <div style="display: flex; gap: 8px;">
+              <select id="tableDensitySelect" class="select">
+                <option value="normal">ขนาดมาตรฐาน (Excel ปกติ)</option>
+                <option value="compact">ขนาดกระชับ (ข้อมูลเยอะ)</option>
+                <option value="spacious">ขนาดโปร่ง (อ่านง่าย)</option>
+              </select>
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; cursor: pointer;">
+                <input type="checkbox" id="tableStripedCheckbox"> สลับสีแถว
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;">
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <label style="font-weight: 700; font-size: 14px;">คอลัมน์ในตาราง (เปลี่ยนชื่อหัวข้อ / ชนิดข้อมูล / ลำดับ / เพิ่มคอลัมน์ใหม่)</label>
+          <button type="button" class="btn btn-sm btn-accent" id="btnAddCustomColumn">+ เพิ่มคอลัมน์ใหม่</button>
+        </div>
+
+        <div class="col-manager-list" id="colManagerList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnResetDefaultColumns">คืนค่าคอลัมน์เริ่มต้นตามต้นฉบับ</button>
+        <button type="button" class="btn btn-primary" id="btnSaveTableCustomization">บันทึกการตั้งค่าตาราง</button>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="stockCheck" class="tab">
-    <div class="card">
-      <h3>🔎 เช็คสต็อกสินค้า</h3>
-      <p class="note">กรอกยอดที่นับได้จริงในตาราง หรือพิมพ์ใบรายการเปล่าให้พนักงานตรวจนับ ยอดคงเหลือในระบบจะไม่ปรากฏในใบพิมพ์</p>
-      <div class="filters">
-        <div class="filter-group"><label for="stockCheckCategory">ประเภท / หมวดหมู่</label><select id="stockCheckCategory" onchange="renderStockCheck()"></select></div>
-        <div class="filter-group"><label for="stockCheckSupplier">แหล่งซื้อ / พาร์ทเนอร์</label><select id="stockCheckSupplier" onchange="renderStockCheck()"></select></div>
+  <!-- ==================== MODAL 2: IMPORT EXCEL / CSV / PASTE ==================== -->
+  <div class="modal-backdrop" id="importExcelModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="importModalTitle">นำเข้าข้อมูล Excel ที่เคยคีย์ไว้เข้าสู่ระบบ</h3>
+        <button type="button" class="btn btn-sm btn-secondary" data-close-modal="importExcelModal">ปิด</button>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>รหัส</th><th>สินค้า</th><th>หน่วย</th><th>คงเหลือในระบบ</th><th>นับได้จริง</th><th>ผลต่าง</th></tr></thead>
-        <tbody id="stockCheckBody"></tbody>
-      </table></div>
-      <div class="actions">
-        <button class="btn btn-blue" onclick="printStockCheck()">🖨️ พิมพ์ใบเช็คสต็อก</button>
-        <button class="btn btn-orange" onclick="exportStockCheckCsv()">⬇️ Export CSV ใบเช็ค</button>
-        <button id="saveStockCheckBtn" class="btn" onclick="saveStockCheck()">💾 บันทึกผลเช็คสต็อก</button>
-      </div>
-    </div>
-  </section>
+      <div class="modal-body">
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="excelFileInput">วิธีที่ 1: เลือกไฟล์ Excel (.xlsx, .xls) หรือ .csv จากเครื่อง</label>
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="input">
+        </div>
 
-  <section id="orders" class="tab">
-    <div class="card">
-      <h3 id="orderTitle">🛒 เตรียมรายการสั่งซื้อ</h3>
-      <div class="filters">
-        <div class="filter-group"><label>แหล่งซื้อ</label><select id="orderSupplier" onchange="resetPage('orders')"></select></div>
-        <div class="filter-group"><label>วันสั่งซื้อ</label><select id="orderDay" onchange="resetPage('orders')"></select></div>
-      </div>
-      <div class="table-wrap"><table><thead id="orderHead"></thead><tbody id="orderBody"></tbody></table></div>
-      <div id="orderPages" class="pagination"></div>
-      <div class="actions">
-        <button id="copyOrderBtn" class="btn btn-blue" onclick="copyOrder()">คัดลอกรายการส่ง LINE</button>
-        <button id="exportOrderCsvBtn" class="btn btn-orange" onclick="exportOrderCsv()">ส่งออกรายการ CSV</button>
-        <button id="makroPdfBtn" class="btn btn-blue" style="display:none" onclick="downloadMakroPdf()">📄 พิมพ์ / บันทึกใบสั่งซื้อ (PDF)</button>
-        <button id="makroExcelBtn" class="btn btn-green" style="display:none" onclick="downloadMakroExcel()">📊 ดาวน์โหลดใบสั่งซื้อ (Excel)</button>
-        <button class="btn btn-orange" onclick="confirmOrderPlaced()">ยืนยันสั่งแล้วและเคลียร์จำนวน</button>
-      </div>
-    </div>
-  </section>
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="excelPasteTextarea">วิธีที่ 2: คัดลอก (Ctrl+C) ข้อมูลจากตาราง Excel แล้ววาง (Ctrl+V) ที่นี่โดยตรง</label>
+          <textarea id="excelPasteTextarea" class="input" rows="5" placeholder="วางข้อมูลที่ก๊อปปี้มาจาก Excel (คั่นด้วย Tab หรือ Comma)...&#10;ตัวอย่าง:&#10;1/20/2026	บริษัท ซีพีเอฟ โกลบอล ฟู้ด โซลูชั่น จำกัด (มหาชน)	ID#0107566000135	V69AGI000178	150.00"></textarea>
+        </div>
 
-  <section id="daily" class="tab">
-    <div class="card">
-      <h3>📝 รับของเข้าจริงและบันทึกยอดใช้</h3>
-      <p class="note">เลือกวันที่เพื่อดูบันทึกเดิม หากแก้ยอดที่บันทึกแล้ว ระบบจะปรับสต็อกตามส่วนต่าง</p>
-      <div class="filters">
-        <div class="filter-group"><label>ค้นหา</label><input id="dailySearch" oninput="scheduleRender('daily')" placeholder="ชื่อหรือรหัส"></div>
-        <div class="filter-group"><label>แหล่งซื้อ</label><select id="dailySupplier" onchange="resetPage('daily')"></select></div>
-        <div class="filter-group"><label>วันสั่งซื้อ</label><select id="dailyDay" onchange="resetPage('daily')"></select></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 10px;">
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+            <input type="radio" name="importMode" value="append" checked> เพิ่มต่อท้ายข้อมูลเดิมในร้านนี้
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+            <input type="radio" name="importMode" value="replace"> แทนที่ข้อมูลเดิมทั้งหมดในร้านนี้
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+            <input type="checkbox" id="importAutoSavePartners" checked> บันทึกรายชื่อและเลขผู้เสียภาษีเข้าทะเบียนพาร์ทเนอร์อัตโนมัติ
+          </label>
+        </div>
+
+        <div id="importPreviewStatus" style="font-size: 13px; color: var(--brand); font-weight: 600;"></div>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>รูป</th><th>รหัส</th><th>สินค้า</th><th>หน่วย</th><th>คงเหลือ</th><th>รับเข้า</th><th>เบิกใช้</th><th>หมายเหตุ</th></tr></thead>
-        <tbody id="dailyBody"></tbody>
-      </table></div>
-      <div id="dailyPages" class="pagination"></div>
-      <div class="actions">
-        <button id="editHistoryBtn" class="btn btn-blue" style="display:none" onclick="startHistoryEdit()">✏️ แก้ไขบันทึก</button>
-        <button id="cancelEditBtn" class="btn btn-gray" style="display:none" onclick="cancelEdit()">ยกเลิกแก้ไข</button>
-        <button id="saveDailyBtn" class="btn" onclick="saveDaily()">💾 บันทึกประจำวัน</button>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="importExcelModal">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmImport">นำเข้าข้อมูลเข้าตาราง</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="manage" class="tab">
-    <div class="card">
-      <h3>🤝 แหล่งซื้อและหมวดหมู่</h3>
-      <div class="form-grid">
-        <input id="newPartner" placeholder="ชื่อแหล่งซื้อใหม่"><button class="btn btn-blue" onclick="addPartner()">เพิ่มแหล่งซื้อ</button>
-        <input id="newCategoryName" placeholder="ชื่อหมวดหมู่ใหม่"><button class="btn btn-blue" onclick="addCategory()">เพิ่มหมวดหมู่</button>
+  <!-- ==================== MODAL 3: MANAGE STORES / CLIENTS ==================== -->
+  <div class="modal-backdrop" id="manageStoresModal" role="dialog" aria-modal="true" aria-labelledby="manageStoresTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="manageStoresTitle">จัดการร้านค้า/ลูกค้าที่รับงานคีย์ข้อมูลภาษี</h3>
+        <button type="button" class="btn btn-sm btn-secondary" data-close-modal="manageStoresModal">ปิด</button>
       </div>
-      <div id="partnerList"></div>
-    </div>
-    <div class="card">
-      <h3>📦 เพิ่มสินค้า</h3>
-      <div class="form-grid">
-        <input id="newCode" placeholder="รหัสสินค้า"><input id="newName" placeholder="ชื่อสินค้า *">
-        <select id="newCategory"></select><select id="newSupplier"></select><select id="newOrderDay"></select>
-        <input id="newUnit" placeholder="หน่วย *"><input id="newStock" type="number" min="0" step="any" placeholder="สต็อกตั้งต้น *">
-        <input id="newNote" placeholder="หมายเหตุ"><input id="newImage" type="file" accept="image/*">
-        <button class="btn" onclick="addItem()">บันทึกสินค้า</button>
+      <div class="modal-body">
+        <form id="addStoreForm" style="display: grid; grid-template-columns: 1fr 180px auto; gap: 8px; margin-bottom: 16px;">
+          <input type="text" id="newStoreNameInput" class="input" required placeholder="ชื่อร้านค้า/บริษัทลูกค้า เช่น ร้านค้าสาขาขอนแก่น...">
+          <input type="text" id="newStoreTaxIdInput" class="input" placeholder="เลขผู้เสียภาษีร้าน (ถ้ามี)">
+          <button type="submit" class="btn btn-primary">+ เพิ่มร้านค้า</button>
+        </form>
+
+        <table class="excel-table">
+          <thead>
+            <tr class="excel-col-header">
+              <th>ชื่อร้านค้า / ลูกค้า</th>
+              <th>เลขผู้เสียภาษี</th>
+              <th style="width: 110px;">จำนวนรายการ</th>
+              <th style="width: 150px;">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="storesListTableBody"></tbody>
+        </table>
       </div>
-      <p class="note">รูปจะถูกย่อและบีบอัดก่อนเก็บใน Realtime Database</p>
     </div>
-    <div class="card">
-      <h3>⚙️ จัดการสินค้า</h3>
-      <div class="filters">
-        <div class="filter-group"><label>ค้นหา</label><input id="manageSearch" oninput="scheduleRender('manage')" placeholder="ชื่อหรือรหัส"></div>
-        <div class="filter-group"><label>หมวดหมู่</label><select id="manageCategory" onchange="resetPage('manage')"></select></div>
-        <div class="filter-group"><label>แหล่งซื้อ</label><select id="manageSupplier" onchange="resetPage('manage')"></select></div>
+  </div>
+
+  <!-- ==================== MODAL 4: EXPORT EXCEL OPTIONS ==================== -->
+  <div class="modal-backdrop" id="exportExcelOptionsModal" role="dialog" aria-modal="true" aria-labelledby="exportOptionsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exportOptionsTitle">ตัวเลือกการส่งออกไฟล์ Excel (.xlsx)</h3>
+        <button type="button" class="btn btn-sm btn-secondary" data-close-modal="exportExcelOptionsModal">ปิด</button>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>รูป</th><th>รหัส</th><th>สินค้า</th><th>หมวดหมู่</th><th>แหล่งซื้อ</th><th>วันสั่ง</th><th>หน่วย</th><th>ยอดใช้ 7 วัน</th><th>คงเหลือ</th><th>หมายเหตุ</th><th>ลบ</th></tr></thead>
-        <tbody id="manageBody"></tbody>
-      </table></div>
-      <div id="managePages" class="pagination"></div>
-    </div>
-    <div class="card">
-      <h3>📥 นำเข้า CSV</h3>
-      <div class="form-grid">
-        <button class="btn btn-blue" onclick="downloadTemplate()">ดาวน์โหลดแบบฟอร์ม CSV</button>
-        <input id="importFile" type="file" accept=".csv,text/csv" onchange="importCsv(this)">
+      <div class="modal-body">
+        <div class="card" style="background: var(--surface-subtle); border-color: var(--border); margin-bottom: 16px;">
+          <p style="margin: 0 0 8px 0; font-weight: 600;">เลือกรูปแบบการส่งออกคีย์ภาษีของร้าน: <span id="exportStoreNameText" style="color: var(--brand); font-weight: bold;"></span></p>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+            
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+              <input type="radio" name="excelExportScope" value="all_single" checked style="margin-top: 4px;">
+              <div>
+                <strong style="color: var(--ink);">ส่งออกทั้งหมดรวมใน Sheet เดียว</strong>
+                <div style="font-size: 13px; color: var(--muted);">รวมรายการทั้งหมดของร้านนี้ไว้ในตารางแผ่นงานเดียว</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+              <input type="radio" name="excelExportScope" value="by_month" style="margin-top: 4px;">
+              <div>
+                <strong style="color: var(--ink);">ส่งออกทั้งหมดแยก Sheet ตามรายเดือน</strong>
+                <div style="font-size: 13px; color: var(--muted);">ระบบจะจัดกลุ่มข้อมูลตามเดือนของวันที่คีย์ และแยกเป็น Sheet (แถบแผ่นงาน) ละหนึ่งเดือนให้อัตโนมัติ</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+              <input type="radio" name="excelExportScope" value="single_month" style="margin-top: 4px;">
+              <div>
+                <strong style="color: var(--ink);">ส่งออกเฉพาะเดือนที่ต้องการ</strong>
+                <div style="font-size: 13px; color: var(--muted); margin-bottom: 6px;">เลือกส่งออกเฉพาะบางเดือนที่มีข้อมูลอยู่ในระบบ</div>
+                <div style="display: flex; gap: 8px; align-items: center;" id="exportMonthSelectContainer">
+                  <select id="exportSelectMonth" class="select" style="width: 240px;">
+                    <!-- Dynamically populated months -->
+                  </select>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
       </div>
-      <p class="note">หัวตาราง: รหัสสินค้า, ชื่อสินค้า, หมวดหมู่, แหล่งซื้อ, วันสั่งซื้อ, หน่วย, สต็อกตั้งต้น, หมายเหตุ</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="exportExcelOptionsModal">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmExportExcel">ดาวน์โหลดไฟล์ Excel (.xlsx)</button>
+      </div>
     </div>
-  </section>
-</div>
+  </div>
 
-<script>
-"use strict";
+  <script>
+    /*************************************************************************
+     * INITIAL REAL DATA EXTRACTED DIRECTLY FROM USER'S UPLOADED SCREENSHOT
+     *************************************************************************/
+    const DEFAULT_COLUMNS = [
+      { id: 'date', label: 'วดป.', type: 'date', align: 'center', width: '115px' },
+      { id: 'partnerName', label: 'รายการ', type: 'partner', align: 'left', width: 'auto' },
+      { id: 'taxId', label: 'เลขผู้เสียภาษี', type: 'taxId', align: 'center', width: '185px' },
+      { id: 'invoiceNo', label: 'Tax Invoice', type: 'text', align: 'center', width: '175px' },
+      { id: 'amount', label: 'ยอดซื้อ', type: 'number', align: 'right', width: '135px' }
+    ];
 
-// ⚠️ นำค่า Firebase Config ของคุณมาวางแทนที่ด้านล่างนี้
-    const firebaseConfig = {
-        apiKey: "AIzaSyDie7nCV9MK1KYfmnwJ7bToD-fQPTbMOug",
-        authDomain: "malatang-stock.firebaseapp.com",
-        databaseURL: "https://malatang-stock-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "malatang-stock",
-        storageBucket: "malatang-stock.firebasestorage.app",
-        messagingSenderId: "767469911960",
-        appId: "1:767469911960:web:d7aa5718d59b6929d3f5ed",
-};
-firebase.initializeApp(firebaseConfig);
+    const INITIAL_SCREENSHOT_ROWS = [
+      { id: 'r1', date: '1/20/2026', partnerName: 'บริษัท ซีพีเอฟ โกลบอล ฟู้ด โซลูชั่น จำกัด (มหาชน)', taxId: 'ID#0107566000135', invoiceNo: 'V69AGI000178', amount: 150.00 },
+      { id: 'r2', date: '', partnerName: 'บริษัท เคี้ยงเทรดดิ้ง จำกัด', taxId: 'ID#0405560000937', invoiceNo: 'FI6901/0636', amount: 408.00 },
+      { id: 'r3', date: '', partnerName: 'บริษัท ประชาพงษ์ ฟู้ดส์ จำกัด', taxId: 'ID#0105565001761', invoiceNo: 'RCPT/2026/724', amount: 475.00 },
+      { id: 'r4', date: '', partnerName: 'ขอนแก่นห้องเย็น ชาญฟูดส์', taxId: 'ID#--', invoiceNo: 'C42600022/268', amount: 350.00 },
+      { id: 'r5', date: '', partnerName: 'ร้านกรณัฏฐ์ พาณิชย์', taxId: 'ID#3401800028441', invoiceNo: 'SOC260120011', amount: 2972.00 },
+      { id: 'r6', date: '1/21/2026', partnerName: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', invoiceNo: '026 0264098', amount: 5598.00 },
+      { id: 'r7', date: '', partnerName: 'หจก.โซ่ทอง', taxId: 'ID#0403560004680', invoiceNo: 'STA2260100369', amount: 1025.00 },
+      { id: 'r8', date: '', partnerName: 'บริษัท เคี้ยงเทรดดิ้ง จำกัด', taxId: 'ID#0405560000937', invoiceNo: 'E104000002A0297', amount: 12960.00 },
+      { id: 'r9', date: '', partnerName: 'ร้านกรณัฏฐ์ พาณิชย์', taxId: 'ID#3401800028441', invoiceNo: 'SOC260121012', amount: 24920.00 },
+      { id: 'r10', date: '', partnerName: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', invoiceNo: 'KIN6901/1107', amount: 12160.00 },
+      { id: 'r11', date: '', partnerName: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', invoiceNo: 'KIN6901/1121', amount: 1140.00 },
+      { id: 'r12', date: '', partnerName: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', invoiceNo: 'KIN6901/1104', amount: 4410.00 },
+      { id: 'r13', date: '', partnerName: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', invoiceNo: 'KIN6901/1120', amount: 2550.00 }
+    ];
 
-const db=firebase.database(),ROOT="malatang_stock",PAGE_SIZE=30;
-const defaultCategories=["ผัก","เนื้อสัตว์","เส้น","เต้าหู้","อาหารแช่แข็ง","เครื่องปรุง/น้ำซุป"];
-const defaultPartners=["โกดังของเราเอง","มหาชัย","P&P","Makro"];
-const defaultInventory=[
- {code:"M01",name:"เส้นหนุบจีน",category:"เส้น",supplier:"โกดังของเราเอง",orderDay:"วันจันทร์",unit:"ถุง",stock:12,buyQty:0,usedToday:0,total7Days:28,note:"แช่น้ำก่อนใช้",image:""},
- {code:"M03",name:"สามชั้นสไลด์",category:"เนื้อสัตว์",supplier:"Makro",orderDay:"ทุกวัน",unit:"แพ็ค",stock:15,buyQty:0,usedToday:0,total7Days:52,note:"ช่องฟรีซตู้ล่าง",image:""},
- {code:"M05",name:"ผักบุ้ง",category:"ผัก",supplier:"มหาชัย",orderDay:"วันพฤหัสบดี",unit:"กก.",stock:5.5,buyQty:0,usedToday:0,total7Days:14.5,note:"รับของสดทุกเช้า",image:""}
-];
+    const INITIAL_PARTNERS = [
+      { id: 'p1', name: 'บริษัท ซีพีเอฟ โกลบอล ฟู้ด โซลูชั่น จำกัด (มหาชน)', taxId: 'ID#0107566000135', branch: 'สำนักงานใหญ่' },
+      { id: 'p2', name: 'บริษัท เคี้ยงเทรดดิ้ง จำกัด', taxId: 'ID#0405560000937', branch: 'สำนักงานใหญ่' },
+      { id: 'p3', name: 'บริษัท ประชาพงษ์ ฟู้ดส์ จำกัด', taxId: 'ID#0105565001761', branch: 'สำนักงานใหญ่' },
+      { id: 'p4', name: 'ขอนแก่นห้องเย็น ชาญฟูดส์', taxId: 'ID#--', branch: 'ขอนแก่น' },
+      { id: 'p5', name: 'ร้านกรณัฏฐ์ พาณิชย์', taxId: 'ID#3401800028441', branch: 'สำนักงานใหญ่' },
+      { id: 'p6', name: 'หจก.สหสินเทรดดิ้ง', taxId: 'ID#0403535000714', branch: 'สำนักงานใหญ่' },
+      { id: 'p7', name: 'หจก.โซ่ทอง', taxId: 'ID#0403560004680', branch: 'สำนักงานใหญ่' }
+    ];
 
-let categories=[...defaultCategories],partners=[...defaultPartners],inventory=[],baseInventory=[];
-let currentUser=localStorage.getItem("malatang_user")||"",activeTab="dashboard",searchTimer=null,saveInProgress=false;
-let dailyDraft={},loadedDailyLog=null,historyEditMode=false,stockCheckDraft={};
-const pageState={dashboard:1,orders:1,daily:1,manage:1};
-function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-const todayStr=localDate();
-document.getElementById("recordDate").max=todayStr;
-document.getElementById("recordDate").value=todayStr;
+    /*************************************************************************
+     * APPLICATION STATE
+     *************************************************************************/
+    const STORAGE_KEY = 'EXCEL_TAX_KEYING_APP_STATE_V1';
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
-function isToday(){return document.getElementById("recordDate").value===todayStr}
-function cleanItems(data){
-  const list=Array.isArray(data)?data:Object.values(data||{});
-  return list.filter(Boolean).map(x=>({code:x.code||"",name:x.name||"",category:x.category||"อื่นๆ",supplier:x.supplier||partners[0]||"",orderDay:x.orderDay||"ทุกวัน",unit:x.unit||"หน่วย",stock:num(x.stock),buyQty:num(x.buyQty),usedToday:num(x.usedToday),total7Days:num(x.total7Days??x.stock),note:x.note||"",image:x.image||""}));
-}
-function checkLogin(){document.getElementById("loginOverlay").style.display=currentUser?"none":"flex";document.getElementById("displayUser").textContent=currentUser||"-"}
-function login(){const n=document.getElementById("usernameInput").value.trim();if(!n){alert("กรุณากรอกชื่อผู้ใช้งาน");return}currentUser=n;localStorage.setItem("malatang_user",n);checkLogin()}
-function logout(){localStorage.removeItem("malatang_user");currentUser="";document.getElementById("usernameInput").value="";checkLogin()}
+    let state = {
+      activeStoreId: 'store_default',
+      stores: [
+        {
+          id: 'store_default',
+          name: 'ร้านค้าหลัก (ชุดข้อมูลเดือน กันยายน 2569)',
+          storeTaxId: '0405560000000',
+          bannerTitle: 'ยอดซื้อเดือน กันยายน 2569',
+          themeBg: '#b7d7a8',
+          themeText: '#c00000',
+          density: 'normal',
+          striped: false,
+          columns: JSON.parse(JSON.stringify(DEFAULT_COLUMNS)),
+          rows: JSON.parse(JSON.stringify(INITIAL_SCREENSHOT_ROWS))
+        },
+        {
+          id: 'store_2',
+          name: 'บจก. ไทยเจริญพาณิชย์ (ลูกค้าคีย์ภาษีรายเดือน)',
+          storeTaxId: '0105565009999',
+          bannerTitle: 'รายงานภาษีซื้อ ตุลาคม 2569',
+          themeBg: '#cfe2f3',
+          themeText: '#0b5394',
+          density: 'normal',
+          striped: false,
+          columns: JSON.parse(JSON.stringify(DEFAULT_COLUMNS)),
+          rows: []
+        }
+      ],
+      partners: JSON.parse(JSON.stringify(INITIAL_PARTNERS)),
+      editingRowId: null,
+      sortColId: null,
+      sortAsc: true,
+      firebaseConfig: {
+       projectId: 'taxingmoozing',
+         apiKey: 'AIzaSyDHrLrWy9iqaBxrOjztDoJQiZz4Oxv2HL0',
+        authDomain: 'taxingmoozing.firebaseapp.com',
+        appId: '1:308332216537:web:66b491612e677f89cbbec8',
 
-async function loadData(){
-  checkLogin();
-  try{
-    const [c,p,i]=await Promise.all([db.ref(`${ROOT}/categories`).once("value"),db.ref(`${ROOT}/partners`).once("value"),db.ref(`${ROOT}/inventory`).once("value")]);
-    categories=c.val()||[...defaultCategories];partners=p.val()||[...defaultPartners];baseInventory=cleanItems(i.val()||defaultInventory);
-    if(!c.exists())await db.ref(`${ROOT}/categories`).set(categories);
-    if(!p.exists())await db.ref(`${ROOT}/partners`).set(partners);
-    if(!i.exists())await db.ref(`${ROOT}/inventory`).set(baseInventory);
-    inventory=baseInventory.map(x=>({...x}));updateDropdowns();document.getElementById("loading").style.display="none";
-    await changeDate();renderActive();
-  }catch(e){document.getElementById("loading").textContent="โหลดข้อมูลไม่สำเร็จ: "+e.message;alert("โหลดข้อมูลไม่สำเร็จ: "+e.message)}
-}
-loadData();
-
-function switchTab(id,btn){activeTab=id;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab-btn").forEach(x=>x.classList.toggle("active",x===btn));renderActive()}
-function renderActive(){
-  if(activeTab==="dashboard")renderDashboard();
-  if(activeTab==="stockCheck")renderStockCheck();
-  if(activeTab==="orders")renderOrders();
-  if(activeTab==="daily")renderDaily();
-  if(activeTab==="manage")renderManage();
-}
-function fillSelect(id,values,allLabel){
-  const el=document.getElementById(id),old=el.value;
-  el.innerHTML=allLabel?`<option value="all">${esc(allLabel)}</option>`:"";
-  values.forEach(v=>el.insertAdjacentHTML("beforeend",`<option value="${esc(v)}">${esc(v)}</option>`));
-  if([...el.options].some(o=>o.value===old))el.value=old;
-}
-function updateDropdowns(){
-  const days=["ทุกวัน","วันจันทร์","วันอังคาร","วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์","วันอาทิตย์"];
-  fillSelect("newCategory",categories);
-  document.getElementById("newCategory").insertAdjacentHTML("afterbegin",'<option value="auto">แยกหมวดอัตโนมัติ</option>');
-  document.getElementById("newCategory").value="auto";
-  fillSelect("newSupplier",partners);fillSelect("newOrderDay",days);
-  fillSelect("dashSupplier",partners,"ทุกแหล่งซื้อ");
-  fillSelect("dailySupplier",partners,"ทุกแหล่งซื้อ");
-  fillSelect("orderSupplier",partners);
-  fillSelect("manageSupplier",partners,"ทุกแหล่งซื้อ");
-  fillSelect("manageCategory",categories,"ทุกหมวดหมู่");
-  fillSelect("stockCheckCategory",categories,"ทุกหมวดหมู่");
-  fillSelect("stockCheckSupplier",partners,"ทุกแหล่งซื้อ");
-  fillSelect("dashDay",days,"ทุกวันสั่งซื้อ");
-  fillSelect("dailyDay",days,"ทุกวันสั่งซื้อ");
-  fillSelect("orderDay",days,"ทุกวันสั่งซื้อ");
-  document.getElementById("partnerList").innerHTML=partners.map((p,i)=>`<span class="chip">${esc(p)} ${partners.length>1?`<button class="btn btn-red" onclick="deletePartner(${i})">×</button>`:""}</span>`).join("");
-}
-function scheduleRender(tab){clearTimeout(searchTimer);pageState[tab]=1;searchTimer=setTimeout(()=>{if(activeTab===tab)renderActive()},180)}
-function resetPage(tab){pageState[tab]=1;renderActive()}
-function pageRows(rows,tab,id){
-  rows.sort((a,b)=>{
-    const ca=String(a.item.code||"").trim(),cb=String(b.item.code||"").trim();
-    if(!ca)return cb?1:0;if(!cb)return -1;
-    return ca.localeCompare(cb,undefined,{numeric:true,sensitivity:"base"});
-  });
-  const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
-  pageState[tab]=Math.min(Math.max(1,pageState[tab]||1),pages);
-  const start=(pageState[tab]-1)*PAGE_SIZE,el=document.getElementById(id);
-  el.innerHTML=rows.length>PAGE_SIZE
-    ?`<button onclick="goPage('${tab}',${pageState[tab]-1})" ${pageState[tab]===1?"disabled":""}>ก่อนหน้า</button><span>หน้า ${pageState[tab]} / ${pages} · ${rows.length} รายการ</span><button onclick="goPage('${tab}',${pageState[tab]+1})" ${pageState[tab]===pages?"disabled":""}>ถัดไป</button>`
-    :`<span class="note">${rows.length} รายการ</span>`;
-  return rows.slice(start,start+PAGE_SIZE);
-}
-function goPage(tab,p){pageState[tab]=p;renderActive()}
-function grouped(rows,span,fn){
-  if(!rows.length)return `<tr><td colspan="${span}" class="note">ไม่พบสินค้า</td></tr>`;
-  const groups=new Map();
-  rows.forEach(r=>{const c=r.item.category||"อื่นๆ";if(!groups.has(c))groups.set(c,[]);groups.get(c).push(r)});
-  let out="";groups.forEach((list,cat)=>{out+=`<tr class="category-row"><td colspan="${span}">📁 ${esc(cat)}</td></tr>`+list.map(fn).join("")});
-  return out;
-}
-function imgCell(item,index){return item.image?`<img class="item-img" loading="lazy" src="${esc(item.image)}" alt="รูปสินค้า" onclick="showImage(${index})">`:'<span class="note">ไม่มีรูป</span>'}
-function showImage(i){const x=inventory[i];if(!x)return;document.getElementById("imageTitle").textContent=x.name;document.getElementById("imagePreview").src=x.image||"";document.getElementById("imageDetails").textContent=`${x.category} · ${x.supplier} · คงเหลือ ${x.stock} ${x.unit} · ${x.note||"-"}`;document.getElementById("imageModal").style.display="flex"}
-function closeImage(){document.getElementById("imageModal").style.display="none"}
-function badge(x){return num(x.stock)<=3?'<span class="badge-low">สั่งเพิ่มด่วน</span>':'<span class="badge-ok">ปกติ</span>'}
-
-function renderDashboard(){
-  const key=document.getElementById("dashSearch").value.trim().toLowerCase(),sup=document.getElementById("dashSupplier").value,day=document.getElementById("dashDay").value;
-  const list=inventory.map((item,index)=>({item,index})).filter(({item})=>(!key||item.name.toLowerCase().includes(key)||item.code.toLowerCase().includes(key))&&(sup==="all"||item.supplier===sup)&&(day==="all"||item.orderDay===day));
-  document.getElementById("dashBody").innerHTML=grouped(pageRows(list,"dashboard","dashPages"),12,({item,index})=>`<tr><td>${imgCell(item,index)}</td><td>${esc(item.code||"-")}</td><td style="text-align:left">${esc(item.name)}</td><td>${esc(item.category)}</td><td>${esc(item.supplier)}</td><td>${esc(item.orderDay)}</td><td>${esc(item.unit)}</td><td>${num(item.stock)}</td><td>${num(item.total7Days)}</td><td>${(num(item.total7Days)/7).toFixed(1)}</td><td>${esc(item.note||"-")}</td><td>${badge(item)}</td></tr>`);
-}
-
-/* เช็คสต็อก: ตารางระบบแสดงยอดคงเหลือ ส่วนใบพิมพ์/CSV ไม่แสดงยอดคงเหลือ */
-function getStockCheckItems(){
-  const category=document.getElementById("stockCheckCategory").value;
-  const supplier=document.getElementById("stockCheckSupplier").value;
-  return inventory.map((item,index)=>({item,index}))
-    .filter(({item})=>(category==="all"||item.category===category)&&(supplier==="all"||item.supplier===supplier))
-    .sort((a,b)=>String(a.item.code||"").localeCompare(String(b.item.code||""),undefined,{numeric:true,sensitivity:"base"}));
-}
-function renderStockCheck(){
-  const rows=getStockCheckItems(),body=document.getElementById("stockCheckBody"),disabled=isToday()?"":"disabled";
-  body.innerHTML=rows.length?rows.map(({item,index})=>{
-    const count=stockCheckDraft[index]??"",parsed=Number(count);
-    const diff=count===""||!Number.isFinite(parsed)?"—":parsed-num(item.stock);
-    return `<tr><td>${esc(item.code||"-")}</td><td style="text-align:left">${esc(item.name)}</td><td>${esc(item.unit)}</td><td>${num(item.stock)}</td><td><input class="small-input" type="number" min="0" step="any" value="${esc(count)}" ${disabled} oninput="updateStockCheckCount(${index},this.value)"></td><td id="stockDiff-${index}">${diff}</td></tr>`;
-  }).join(""):'<tr><td colspan="6" class="note">ไม่พบสินค้าในตัวกรองนี้</td></tr>';
-  document.getElementById("saveStockCheckBtn").disabled=!isToday();
-}
-function updateStockCheckCount(index,value){
-  stockCheckDraft[index]=value;
-  const cell=document.getElementById(`stockDiff-${index}`);
-  if(!cell)return;
-  if(value===""){cell.textContent="—";return}
-  const count=Number(value);
-  cell.textContent=Number.isFinite(count)?count-num(inventory[index]?.stock):"—";
-}
-function printStockCheck(){
-  const items=getStockCheckItems().map(({item})=>item);
-  if(!items.length){alert("ไม่มีรายการสินค้าในตัวกรองนี้");return}
-  const category=document.getElementById("stockCheckCategory");
-  const supplier=document.getElementById("stockCheckSupplier");
-  const categoryName=category.value==="all"?"ทุกหมวดหมู่":category.options[category.selectedIndex]?.text||"";
-  const supplierName=supplier.value==="all"?"ทุกแหล่งซื้อ":supplier.options[supplier.selectedIndex]?.text||"";
-  const rows=items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.code||"-")}</td><td class="name">${esc(x.name)}</td><td>${esc(x.unit)}</td><td class="blank"></td></tr>`).join("");
-  const win=window.open("","_blank");
-  if(!win){alert("เบราว์เซอร์บล็อกหน้าต่างพิมพ์ กรุณาอนุญาตป๊อปอัปแล้วลองใหม่");return}
-  win.document.open();
-  win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ใบเช็คสต็อก</title>
-  <style>
-  @page{size:A4 portrait;margin:12mm}
-  *{box-sizing:border-box}
-  body{font-family:Arial,Tahoma,sans-serif;color:#111;margin:0}
-  h2{text-align:center;margin:0 0 8px}
-  .info{margin:4px 0 12px;font-size:12px}
-  table{width:100%;border-collapse:collapse;font-size:11pt}
-  th,td{border:1px solid #333;padding:7px;text-align:center}
-  th{background:#eee}
-  td.name{text-align:left;white-space:normal}
-  td.blank{height:32px;min-width:100px}
-  tr{break-inside:avoid;page-break-inside:avoid}
-  </style></head><body>
-  <h2>ใบตรวจนับสต็อกสินค้า</h2>
-  <div class="info">วันที่: ${esc(document.getElementById("recordDate").value)}　หมวดหมู่: ${esc(categoryName)}　แหล่งซื้อ: ${esc(supplierName)}</div>
-  <div class="info">ผู้ตรวจนับ: ______________________________</div>
-  <table><thead><tr><th>ลำดับ</th><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>หน่วย</th><th>จำนวนที่นับได้</th></tr></thead><tbody>${rows}</tbody></table>
-  </body></html>`);
-  win.document.close();win.focus();setTimeout(()=>win.print(),300);
-}
-function exportStockCheckCsv(){
-  const items=getStockCheckItems().map(({item})=>item);
-  if(!items.length){alert("ไม่มีรายการสินค้าในตัวกรองนี้");return}
-  const rows=[["ลำดับ","รหัสสินค้า","ชื่อสินค้า","หน่วย","จำนวนที่นับได้"]];
-  items.forEach((x,i)=>rows.push([i+1,x.code||"",x.name,x.unit,""]));
-  downloadCsv(`Stock_Check_${document.getElementById("recordDate").value}.csv`,rows);
-}
-async function saveStockCheck(){
-  if(!isToday()){alert("บันทึกผลเช็คสต็อกได้เฉพาะวันที่ปัจจุบัน");return}
-  const changes=Object.entries(stockCheckDraft).filter(([,v])=>String(v).trim()!=="").map(([index,value])=>({index:Number(index),counted:Number(value)}));
-  if(!changes.length){alert("กรุณากรอกจำนวนที่นับได้อย่างน้อย 1 รายการ");return}
-  if(changes.some(x=>!Number.isFinite(x.counted)||x.counted<0)){alert("จำนวนที่นับต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป");return}
-  const date=document.getElementById("recordDate").value;
-  const record={date,checkedBy:currentUser||"ไม่ระบุชื่อ",checkedAt:new Date().toISOString(),items:changes.map(({index,counted})=>({code:inventory[index]?.code||"",name:inventory[index]?.name||"",previousStock:num(inventory[index]?.stock),countedStock:counted,difference:Number((counted-num(inventory[index]?.stock)).toFixed(2))}))};
-  const updates={};
-  changes.forEach(({index,counted})=>updates[`${ROOT}/inventory/${index}/stock`]=counted);
-  const historyRef=db.ref(`${ROOT}/stockChecks/${date}`).push();
-  updates[`${ROOT}/stockChecks/${date}/${historyRef.key}`]=record;
-  const btn=document.getElementById("saveStockCheckBtn");btn.disabled=true;
-  try{
-    await db.ref().update(updates);
-    changes.forEach(({index,counted})=>{if(inventory[index])inventory[index].stock=counted;if(baseInventory[index])baseInventory[index].stock=counted});
-    stockCheckDraft={};renderStockCheck();alert("บันทึกผลเช็คสต็อกและปรับยอดคงเหลือเรียบร้อย");
-  }catch(e){console.error(e);alert("บันทึกไม่สำเร็จ: "+e.message);btn.disabled=false}
-}
-
-function isMakroSupplier(v){return /makro|แม็คโคร/i.test(String(v||""))}
-function renderOrders(){
-  const supplier=document.getElementById("orderSupplier").value,day=document.getElementById("orderDay").value,makro=isMakroSupplier(supplier);
-  const list=inventory.map((item,index)=>({item,index})).filter(({item})=>(!supplier||item.supplier===supplier)&&(day==="all"||item.orderDay===day));
-  const rows=pageRows(list,"orders","orderPages"),head=document.getElementById("orderHead"),body=document.getElementById("orderBody");
-  document.getElementById("orderTitle").textContent=makro?"🛒 รายการสั่งซื้อ Makro":"🛒 เตรียมรายการสั่งซื้อ";
-  document.getElementById("copyOrderBtn").style.display=makro?"none":"inline-flex";
-  document.getElementById("exportOrderCsvBtn").style.display=makro?"none":"inline-flex";
-  document.getElementById("makroPdfBtn").style.display=makro?"inline-flex":"none";
-  document.getElementById("makroExcelBtn").style.display=makro?"inline-flex":"none";
-  head.innerHTML="<tr><th>รูป</th><th>รหัส</th><th>สินค้า</th><th>หมวดหมู่</th><th>หน่วย</th><th>คงเหลือ</th><th>เฉลี่ย/วัน</th><th>สถานะ</th><th>จำนวนสั่ง</th></tr>";
-  if(!rows.length){body.innerHTML='<tr><td colspan="9" class="note">ไม่พบสินค้า</td></tr>';return}
-  body.innerHTML=rows.map(({item,index})=>`<tr><td>${imgCell(item,index)}</td><td>${esc(item.code||"-")}</td><td style="text-align:left">${esc(item.name)}</td><td>${esc(item.category)}</td><td>${esc(item.unit)}</td><td>${num(item.stock)}</td><td>${(num(item.total7Days)/7).toFixed(1)}</td><td>${badge(item)}</td><td><input class="small-input" type="number" min="0" step="any" value="${num(item.buyQty)}" ${isToday()?"":"disabled"} onchange="updateOrderQty(${index},this.value)"></td></tr>`).join("");
-}
-async function updateOrderQty(i,v){
-  if(!isToday()){alert("แก้รายการสั่งซื้อย้อนหลังไม่ได้");return}
-  const q=Math.max(0,Number.parseFloat(v)||0);inventory[i].buyQty=q;baseInventory[i].buyQty=q;
-  try{await db.ref(`${ROOT}/inventory/${i}/buyQty`).set(q)}catch(e){alert("บันทึกไม่สำเร็จ: "+e.message)}
-}
-async function confirmOrderPlaced(){
-  if(!isToday()){alert("ดูข้อมูลย้อนหลังได้อย่างเดียว");return}
-  const sup=document.getElementById("orderSupplier").value,day=document.getElementById("orderDay").value;
-  const ids=inventory.map((item,index)=>({item,index})).filter(({item})=>(!sup||item.supplier===sup)&&(day==="all"||item.orderDay===day)&&num(item.buyQty)>0).map(x=>x.index);
-  if(!ids.length){alert("ไม่มีจำนวนสั่งซื้อให้เคลียร์");return}
-  if(!confirm("ยืนยันสั่งซื้อแล้วและเคลียร์จำนวนใช่หรือไม่?"))return;
-  try{await Promise.all(ids.map(i=>db.ref(`${ROOT}/inventory/${i}/buyQty`).set(0)));ids.forEach(i=>{inventory[i].buyQty=0;baseInventory[i].buyQty=0});renderOrders();alert("เคลียร์จำนวนสั่งซื้อแล้ว")}
-  catch(e){alert("ทำรายการไม่สำเร็จ: "+e.message)}
-}
-function getMakroOrderItems(){
-  const sup=document.getElementById("orderSupplier").value,day=document.getElementById("orderDay").value;
-  if(!isMakroSupplier(sup))throw new Error("กรุณาเลือกแหล่งซื้อ Makro ก่อน");
-  return inventory.filter(x=>x.supplier===sup&&(day==="all"||x.orderDay===day)&&num(x.buyQty)>0);
-}
-function makroReportHtml(items){
-  const rows=items.map((x,i)=>`<tr><td>${i+1}</td><td class="photo">${x.image?`<img src="${esc(x.image)}" alt="รูปสินค้า">`:"ไม่มีรูป"}</td><td>${esc(x.name)}</td><td>${esc(x.buyQty)} ${esc(x.unit)}</td><td>${esc(x.note||"")}</td></tr>`).join("");
-  return `<div class="makro-sheet"><div class="brand">Holoyo</div><div class="store-name">ศูนย์อาหารโรงชาย KKU</div><table class="makro-table"><thead><tr><th>ลำดับ</th><th>รูปภาพ</th><th>สินค้า</th><th>จำนวน</th><th>หมายเหตุ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-async function downloadMakroPdf(){
-  let items;try{items=getMakroOrderItems()}catch(e){alert(e.message);return}
-  if(!items.length){alert("กรุณากรอกจำนวนสั่งซื้อ Makro ก่อน");return}
-  const win=window.open("","_blank");if(!win){alert("กรุณาอนุญาตป๊อปอัปแล้วลองใหม่");return}
-  win.document.open();
-  win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ใบสั่งซื้อ Makro</title><style>@page{size:A4 portrait;margin:5mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0;color:#000;background:#fff;font-family:Arial,Tahoma,sans-serif}.makro-sheet{width:100%;margin:0}.brand,.store-name{width:100%;border:1px solid #111;padding:2mm;text-align:center;font-size:11pt}.store-name{border-top:0}.makro-table{width:100%;border-collapse:collapse;table-layout:fixed}.makro-table th,.makro-table td{border:1px solid #111;padding:1.5mm;text-align:center;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}.makro-table th{height:8mm;font-size:9pt;font-weight:normal}.makro-table td{height:28mm;font-size:9pt}.makro-table th:nth-child(1),.makro-table td:nth-child(1){width:9%}.makro-table th:nth-child(2),.makro-table td:nth-child(2){width:21%}.makro-table th:nth-child(3),.makro-table td:nth-child(3){width:30%}.makro-table th:nth-child(4),.makro-table td:nth-child(4){width:17%}.makro-table th:nth-child(5),.makro-table td:nth-child(5){width:23%}.makro-table .photo img{display:block;max-width:100%;max-height:25mm;margin:auto;object-fit:contain}tr{break-inside:avoid;page-break-inside:avoid}@media screen{body{padding:10mm}.makro-sheet{max-width:190mm;margin:auto}}</style></head><body>${makroReportHtml(items)}</body></html>`);
-  win.document.close();await Promise.all([...win.document.images].map(img=>img.complete?Promise.resolve():new Promise(r=>{img.onload=r;img.onerror=r})));win.focus();win.print();
-}
-function excelImageInfo(data){const m=String(data||"").match(/^data:image\/(png|jpeg|jpg|gif);base64,([\s\S]+)$/i);return m?{extension:m[1].toLowerCase().replace("jpeg","jpg"),base64:m[2]}:null}
-function thinBorder(){const s={style:"thin",color:{argb:"FF222222"}};return{top:s,bottom:s,left:s,right:s}}
-async function downloadMakroExcel(){
-  if(typeof ExcelJS==="undefined"){alert("โหลดระบบ Excel ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต");return}
-  let items;try{items=getMakroOrderItems()}catch(e){alert(e.message);return}
-  if(!items.length){alert("กรุณากรอกจำนวนสั่งซื้อ Makro ก่อน");return}
-  const btn=document.getElementById("makroExcelBtn"),old=btn.textContent;btn.disabled=true;btn.textContent="กำลังสร้าง Excel...";
-  try{
-    const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("ใบสั่งซื้อ Makro");
-    ws.columns=[{width:10},{width:22},{width:34},{width:16},{width:24}];
-    ws.mergeCells("A1:E1");ws.getCell("A1").value="Holoyo";ws.getCell("A1").alignment={horizontal:"center"};ws.getCell("A1").font={bold:true,size:14};
-    ws.mergeCells("A2:E2");ws.getCell("A2").value="ศูนย์อาหารโรงชาย KKU";ws.getCell("A2").alignment={horizontal:"center"};ws.getCell("A2").font={bold:true};
-    ["ลำดับ","รูปภาพ","สินค้า","จำนวน","หมายเหตุ"].forEach((v,i)=>{const c=ws.getRow(3).getCell(i+1);c.value=v;c.font={bold:true};c.alignment={horizontal:"center",vertical:"middle"};c.border=thinBorder()});
-    items.forEach((x,i)=>{
-      const rn=i+4,r=ws.getRow(rn);r.getCell(1).value=i+1;r.getCell(3).value=x.name+(x.code?` (${x.code})`:"");r.getCell(4).value=`${x.buyQty} ${x.unit}`;r.getCell(5).value=x.note||"";r.height=70;
-      for(let c=1;c<=5;c++){r.getCell(c).alignment={horizontal:"center",vertical:"middle",wrapText:true};r.getCell(c).border=thinBorder()}
-      r.getCell(3).alignment={horizontal:"left",vertical:"middle",wrapText:true};
-      const im=excelImageInfo(x.image);if(im){const id=wb.addImage({base64:im.base64,extension:im.extension});ws.addImage(id,{tl:{col:1.15,row:rn-.82},br:{col:1.85,row:rn-.18}})}
-    });
-    const blob=new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`Makro_Order_${document.getElementById("recordDate").value}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  }catch(e){console.error(e);alert("สร้าง Excel ไม่สำเร็จ: "+e.message)}
-  finally{btn.disabled=false;btn.textContent=old}
-}
-
-function renderDaily(){
-  const key=document.getElementById("dailySearch").value.trim().toLowerCase(),sup=document.getElementById("dailySupplier").value,day=document.getElementById("dailyDay").value;
-  const list=inventory.map((item,index)=>({item,index})).filter(({item})=>(!key||item.name.toLowerCase().includes(key)||item.code.toLowerCase().includes(key))&&(sup==="all"||item.supplier===sup)&&(day==="all"||item.orderDay===day));
-  const selectedDate=document.getElementById("recordDate").value;
-const rows=pageRows(list,"daily","dailyPages");
-const canEdit=!!selectedDate&&selectedDate<=todayStr&&(!loadedDailyLog||historyEditMode);
-
-  document.getElementById("dailyBody").innerHTML=grouped(rows,8,({item,index})=>{
-    const d=dailyDraft[index]||{received:0,used:0};
-    return `<tr><td>${imgCell(item,index)}</td><td>${esc(item.code||"-")}</td><td style="text-align:left">${esc(item.name)}</td><td>${esc(item.unit)}</td><td>${num(item.stock)}</td><td><input class="small-input" type="number" min="0" step="any" value="${d.received}" ${canEdit?"":"disabled"} onchange="setDraft(${index},'received',this.value)"></td><td><input class="small-input" type="number" min="0" step="any" value="${d.used}" ${canEdit?"":"disabled"} onchange="setDraft(${index},'used',this.value)"></td><td>${esc(item.note||"-")}</td></tr>`;
-  });
-  const has=!!(loadedDailyLog&&loadedDailyLog.inventory);
-  document.getElementById("editHistoryBtn").style.display=has&&!historyEditMode?"inline-flex":"none";
-  document.getElementById("cancelEditBtn").style.display=historyEditMode?"inline-flex":"none";
-  const b=document.getElementById("saveDailyBtn");b.disabled=!canEdit||saveInProgress;b.textContent=historyEditMode?"💾 บันทึกการแก้ไข":"💾 บันทึกประจำวัน";
-}
-function setDraft(i,f,v){if(!dailyDraft[i])dailyDraft[i]={received:0,used:0};dailyDraft[i][f]=Math.max(0,Number.parseFloat(v)||0)}
-
-function renderManage(){
-  const key=document.getElementById("manageSearch").value.trim().toLowerCase(),cat=document.getElementById("manageCategory").value,sup=document.getElementById("manageSupplier").value;
-  const list=inventory.map((item,index)=>({item,index})).filter(({item})=>(!key||item.name.toLowerCase().includes(key)||item.code.toLowerCase().includes(key))&&(cat==="all"||item.category===cat)&&(sup==="all"||item.supplier===sup));
-  const rows=pageRows(list,"manage","managePages"),days=["ทุกวัน","วันจันทร์","วันอังคาร","วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์","วันอาทิตย์"],dis=isToday()?"":"disabled";
-  document.getElementById("manageBody").innerHTML=grouped(rows,11,({item,index})=>`<tr>
-    <td>${imgCell(item,index)}<br><label class="btn btn-blue" style="padding:3px 6px;font-size:.72rem">เพิ่ม/เปลี่ยนรูป<input type="file" accept="image/*" hidden ${dis} onchange="changeImage(${index},this)"></label></td>
-    <td><input style="width:70px" value="${esc(item.code)}" ${dis} onchange="updateField(${index},'code',this.value)"></td>
-    <td><input style="width:120px" value="${esc(item.name)}" ${dis} onchange="updateField(${index},'name',this.value)"></td>
-    <td><select ${dis} onchange="updateField(${index},'category',this.value)">${categories.map(v=>`<option value="${esc(v)}" ${v===item.category?"selected":""}>${esc(v)}</option>`).join("")}</select></td>
-    <td><select ${dis} onchange="updateField(${index},'supplier',this.value)">${partners.map(v=>`<option value="${esc(v)}" ${v===item.supplier?"selected":""}>${esc(v)}</option>`).join("")}</select></td>
-    <td><select ${dis} onchange="updateField(${index},'orderDay',this.value)">${days.map(v=>`<option value="${v}" ${v===item.orderDay?"selected":""}>${v}</option>`).join("")}</select></td>
-    <td><input style="width:60px" value="${esc(item.unit)}" ${dis} onchange="updateField(${index},'unit',this.value)"></td>
-    <td><input class="small-input" type="number" min="0" step="any" value="${num(item.total7Days)}" ${dis} onchange="updateField(${index},'total7Days',this.value)"></td>
-    <td><input class="small-input" type="number" min="0" step="any" value="${num(item.stock)}" ${dis} onchange="updateField(${index},'stock',this.value)"></td>
-    <td><input style="width:100px" value="${esc(item.note)}" ${dis} onchange="updateField(${index},'note',this.value)"></td>
-    <td><button class="btn btn-red" ${dis} onclick="deleteItem(${index})">ลบ</button></td></tr>`);
-}
-
-async function changeDate(){
-  const date=document.getElementById("recordDate").value;if(!date)return;
-  historyEditMode=false;loadedDailyLog=null;dailyDraft={};stockCheckDraft={};
-  document.getElementById("historyStatus").style.display=date===todayStr?"none":"inline";
-  const load=document.getElementById("loading");load.style.display="flex";load.textContent="กำลังโหลดข้อมูลวันที่เลือก...";
-  try{
-    const snap=await db.ref(`${ROOT}/dailyLogs/${date}`).once("value");loadedDailyLog=snap.val();
-    inventory=date!==todayStr&&loadedDailyLog?.inventory?cleanItems(loadedDailyLog.inventory):baseInventory.map(x=>({...x}));
-    if(loadedDailyLog?.inventory)cleanItems(loadedDailyLog.inventory).forEach((x,i)=>dailyDraft[i]={received:num(x.buyQty),used:num(x.usedToday)});
-    renderActive();
-  }catch(e){alert("โหลดข้อมูลไม่สำเร็จ: "+e.message)}
-  finally{load.style.display="none";load.textContent="กำลังโหลดข้อมูล..."}
-}
-function startHistoryEdit(){
-  if(!loadedDailyLog?.inventory){alert("วันที่เลือกยังไม่มีบันทึกให้แก้ไข");return}
-  historyEditMode=true;dailyDraft={};cleanItems(loadedDailyLog.inventory).forEach((x,i)=>dailyDraft[i]={received:num(x.buyQty),used:num(x.usedToday)});renderDaily();
-}
-function cancelEdit(){
-  historyEditMode=false;dailyDraft={};
-  if(loadedDailyLog?.inventory)cleanItems(loadedDailyLog.inventory).forEach((x,i)=>dailyDraft[i]={received:num(x.buyQty),used:num(x.usedToday)});
-  renderDaily();
-}
-function findCurrentIndex(item,i){if(item.code){const j=baseInventory.findIndex(x=>x.code===item.code);if(j>=0)return j}return i<baseInventory.length?i:-1}
-async function saveDaily(){
-  const date=document.getElementById("recordDate").value;
-
-  if(!date){
-    alert("กรุณาเลือกวันที่");
-    return;
-  }
-  if(date>todayStr){
-    alert("ไม่สามารถบันทึกวันที่อนาคตได้");
-    return;
-  }
-  if(saveInProgress)return;
-
-  saveInProgress=true;
-  try{
-    const snapshot=await db.ref(`${ROOT}/dailyLogs/${date}`).once("value");
-    const existingLog=snapshot.val();
-
-    if(historyEditMode){
-      if(!existingLog?.inventory){
-        throw new Error("ไม่พบประวัติเดิมสำหรับแก้ไข");
+        connected: false
       }
-      await saveCorrection(date,existingLog);
-      return;
+    };
+
+    // Load saved state from localStorage safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (e) {
+        // Ignore storage error in sandboxed context
+      }
     }
 
-    if(existingLog){
-      loadedDailyLog=existingLog;
-      alert("วันที่เลือกมีบันทึกแล้ว กดแก้ไขบันทึกก่อน");
-      renderDaily();
-      return;
+    function parseDateToTimestamp(dateStr) {
+      if (!dateStr) return 0;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return new Date(dateStr).getTime() || 0;
+      }
+      if (dateStr.includes('/')) {
+        const parts = dateStr.split('/');
+        if (parts.length === 3) {
+          let d = parts[0].padStart(2, '0');
+          let m = parts[1].padStart(2, '0');
+          let y = parts[2];
+          const p0 = parseInt(parts[0]);
+          const p1 = parseInt(parts[1]);
+          if (p0 <= 12 && p1 > 12) { // MM/DD/YYYY
+            d = parts[1].padStart(2, '0');
+            m = parts[0].padStart(2, '0');
+          }
+          if (y.length === 2) {
+            y = '20' + y;
+          }
+          return new Date(`${y}-${m}-${d}`).getTime() || 0;
+        }
+      }
+      return 0;
     }
 
-    const hasEntry=Object.values(dailyDraft).some(draft=>
-      num(draft?.received)>0||num(draft?.used)>0
-    );
-
-    if(!hasEntry){
-      alert("กรุณากรอกจำนวนรับเข้าหรือเบิกใช้อย่างน้อย 1 รายการ");
-      return;
+    function sortStoreRowsByDate(rows, dateColId) {
+      return rows.sort((a, b) => {
+        const ta = parseDateToTimestamp(a[dateColId]);
+        const tb = parseDateToTimestamp(b[dateColId]);
+        if (ta === 0 && tb !== 0) return 1; // Put empty dates at the bottom
+        if (tb === 0 && ta !== 0) return -1;
+        return ta - tb;
+      });
     }
 
-    await saveFirstRecord(date);
-  }catch(error){
-    console.error(error);
-    alert("บันทึกไม่สำเร็จ: "+error.message);
-  }finally{
-    saveInProgress=false;
-    renderDaily();
-  }
-}
-async function saveFirstRecord(date){
-  const isCurrentDate=date===todayStr;
-  const logged=[];
-  const updates={};
+    function saveState() {
+      // Automatically sort rows in each store chronologically by date
+      state.stores.forEach(store => {
+        const dateCol = store.columns.find(c => c.type === 'date');
+        if (dateCol) {
+          store.rows = sortStoreRowsByDate(store.rows, dateCol.id);
+        }
+      });
 
-  for(let index=0;index<baseInventory.length;index++){
-    const item=baseInventory[index];
-    const draft=dailyDraft[index]||{received:0,used:0};
-    const received=Math.max(0,num(draft.received));
-    const used=Math.max(0,num(draft.used));
-    const nextStock=Number((num(item.stock)+received-used).toFixed(2));
-
-    if(nextStock<0){
-      throw new Error(`สต็อกของ "${item.name}" ไม่พอสำหรับยอดเบิก`);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage error in sandboxed context
+      }
+      updateFirebaseSchemaView();
+      if (state.firebaseConfig && state.firebaseConfig.connected) {
+        syncStoreToFirestoreREST(false);
+      }
     }
 
-    // เก็บจำนวนรับเข้าและเบิกใช้ของวันที่เลือกไว้ในประวัติ
-    logged.push({
-      ...item,
-      stock:nextStock,
-      total7Days:Number((num(item.total7Days)+used).toFixed(2)),
-      buyQty:received,
-      usedToday:used
+    function getActiveStore() {
+      return state.stores.find(s => s.id === state.activeStoreId) || state.stores[0];
+    }
+
+    function formatNumber(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      const num = parseFloat(String(val).replace(/,/g, ''));
+      if (isNaN(num)) return String(val);
+      return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function parseNumeric(val) {
+      if (typeof val === 'number') return val;
+      if (!val) return 0;
+      const cleaned = String(val).replace(/,/g, '').trim();
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * DATE PICKER & CALENDAR CONVERSION HELPERS
+     *************************************************************************/
+    function formatDateForInput(val) {
+      if (!val) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        return val;
+      }
+      if (val.includes('/')) {
+        const parts = val.split('/');
+        if (parts.length === 3) {
+          let d = parts[0].padStart(2, '0');
+          let m = parts[1].padStart(2, '0');
+          let y = parts[2];
+          const p0 = parseInt(parts[0]);
+          const p1 = parseInt(parts[1]);
+          if (p0 <= 12 && p1 > 12) { // MM/DD/YYYY
+            d = parts[1].padStart(2, '0');
+            m = parts[0].padStart(2, '0');
+          }
+          if (y.length === 2) {
+            y = '20' + y;
+          }
+          return `${y}-${m}-${d}`;
+        }
+      }
+      return '';
+    }
+
+    function formatDateDisplay(val) {
+      if (!val) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        const parts = val.split('-');
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+      return String(val);
+    }
+
+    function getMonthYearLabel(dateStr) {
+      if (!dateStr) return 'ไม่ระบุวันที่';
+      let dateObj = null;
+      if (dateStr.includes('-')) {
+        const parts = dateStr.split('-');
+        if (parts.length === 3 && parts[0].length === 4) {
+          dateObj = new Date(parts[0], parseInt(parts[1]) - 1, parts[2]);
+        }
+      } else if (dateStr.includes('/')) {
+        const parts = dateStr.split('/');
+        if (parts.length === 3) {
+          const p0 = parseInt(parts[0]);
+          const p1 = parseInt(parts[1]);
+          const p2 = parseInt(parts[2]);
+          if (p0 > 12) { // DD/MM/YYYY
+            dateObj = new Date(p2, p1 - 1, p0);
+          } else { // MM/DD/YYYY
+            dateObj = new Date(p2, p0 - 1, p1);
+          }
+        }
+      }
+
+      if (!dateObj || isNaN(dateObj.getTime())) {
+        return 'ไม่ระบุวันที่';
+      }
+
+      const thaiMonths = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+      
+      const month = dateObj.getMonth();
+      let year = dateObj.getFullYear();
+      if (year < 2500) year += 543; // Convert to Buddhist Era
+      
+      return `${thaiMonths[month]} ${year}`;
+    }
+
+    function populateExportMonthsDropdown() {
+      const store = getActiveStore();
+      const select = document.getElementById('exportSelectMonth');
+      if (!select) return;
+
+      const uniqueMonthsMap = {};
+      store.rows.forEach(row => {
+        const dateCol = store.columns.find(c => c.type === 'date');
+        if (dateCol && row[dateCol.id]) {
+          const label = getMonthYearLabel(row[dateCol.id]);
+          uniqueMonthsMap[label] = true;
+        }
+      });
+
+      const uniqueMonths = Object.keys(uniqueMonthsMap);
+      if (uniqueMonths.length === 0) {
+        select.innerHTML = '<option value="">(ไม่มีข้อมูลวันที่ในตาราง)</option>';
+      } else {
+        select.innerHTML = uniqueMonths.map(m => 
+          `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`
+        ).join('');
+      }
+    }
+
+    function populateMonthFilterDropdown() {
+      const store = getActiveStore();
+      const select = document.getElementById('monthFilterSelect');
+      if (!select) return;
+
+      const previousValue = select.value || 'all';
+
+      const uniqueMonthsMap = {};
+      const dateCol = store.columns.find(c => c.type === 'date');
+      if (dateCol) {
+        store.rows.forEach(row => {
+          if (row[dateCol.id]) {
+            const label = getMonthYearLabel(row[dateCol.id]);
+            uniqueMonthsMap[label] = true;
+          }
+        });
+      }
+
+      const uniqueMonths = Object.keys(uniqueMonthsMap);
+      let optionsHtml = '<option value="all">แสดงทั้งหมด</option>';
+      uniqueMonths.forEach(m => {
+        optionsHtml += `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`;
+      });
+
+      select.innerHTML = optionsHtml;
+
+      if (select.querySelector(`option[value="${previousValue}"]`)) {
+        select.value = previousValue;
+      } else {
+        select.value = 'all';
+      }
+    }
+
+    /*************************************************************************
+     * STORE / CLIENT SELECTOR
+     *************************************************************************/
+    function renderStoreSelect() {
+      const select = document.getElementById('activeStoreSelect');
+      select.innerHTML = state.stores.map(store =>
+        `<option value="${escapeHtml(store.id)}" ${store.id === state.activeStoreId ? 'selected' : ''}>
+          ${escapeHtml(store.name)} (${store.rows.length} รายการ)
+        </option>`
+      ).join('');
+    }
+
+    function renderManageStoresModal() {
+      const tbody = document.getElementById('storesListTableBody');
+      tbody.innerHTML = state.stores.map(store => `
+        <tr>
+          <td class="cell-left">
+            <strong>${escapeHtml(store.name)}</strong>
+            ${store.id === state.activeStoreId ? '<span style="color:var(--brand); font-size:12px; margin-left:6px;">(กำลังใช้งาน)</span>' : ''}
+          </td>
+          <td class="cell-center">${escapeHtml(store.storeTaxId || '-')}</td>
+          <td class="cell-center">${store.rows.length}</td>
+          <td class="cell-center">
+            <div class="action-links">
+              <button type="button" class="link-edit" onclick="selectStoreFromModal('${escapeHtml(store.id)}')">เลือก</button>
+              ${state.stores.length > 1 ? `<button type="button" class="link-delete" onclick="deleteStore('${escapeHtml(store.id)}')">ลบ</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.selectStoreFromModal = function(storeId) {
+      state.activeStoreId = storeId;
+      state.editingRowId = null;
+      saveState();
+      renderAll();
+      closeModal('manageStoresModal');
+    };
+
+    window.deleteStore = function(storeId) {
+      if (state.stores.length <= 1) return;
+      state.stores = state.stores.filter(s => s.id !== storeId);
+      if (state.activeStoreId === storeId) {
+        state.activeStoreId = state.stores[0].id;
+      }
+      saveState();
+      renderAll();
+      renderManageStoresModal();
+    };
+
+    /*************************************************************************
+     * QUICK ENTRY FORM & PARTNER AUTOCOMPLETE
+     *************************************************************************/
+    function renderQuickEntryForm() {
+      const store = getActiveStore();
+      const container = document.getElementById('dynamicEntryInputs');
+      const editingRow = state.editingRowId
+        ? store.rows.find(r => r.id === state.editingRowId)
+        : null;
+
+      document.getElementById('entryFormModeTitle').textContent = editingRow
+        ? 'กำลังแก้ไขรายการในตาราง'
+        : 'คีย์รายการภาษีใหม่เข้าตาราง';
+      document.getElementById('btnSubmitRow').textContent = editingRow
+        ? 'บันทึกการแก้ไขรายการ'
+        : '+ เพิ่มรายการลงตาราง (Enter)';
+      document.getElementById('btnCancelEditRow').style.display = editingRow ? 'inline-flex' : 'none';
+
+      container.innerHTML = store.columns.map(col => {
+        let val = editingRow ? (editingRow[col.id] ?? '') : '';
+        if (col.type === 'date') {
+          val = formatDateForInput(val);
+        }
+        const isPartnerField = col.type === 'partner' || col.type === 'taxId';
+        const placeholder = col.type === 'partner'
+          ? 'พิมพ์ชื่อพาร์ทเนอร์เพื่อค้นหา...'
+          : col.type === 'taxId'
+            ? 'เช่น ID#0107566000135'
+            : col.type === 'number'
+              ? '0.00'
+              : `ระบุ ${col.label}`;
+
+        const inputType = col.type === 'date' ? 'date' : 'text';
+
+        return `
+          <div class="field-group">
+            <label for="entry_${escapeHtml(col.id)}">${escapeHtml(col.label)}</label>
+            <input
+              type="${inputType}"
+              id="entry_${escapeHtml(col.id)}"
+              data-col-id="${escapeHtml(col.id)}"
+              data-col-type="${escapeHtml(col.type)}"
+              class="input entry-field-input"
+              value="${escapeHtml(val)}"
+              placeholder="${escapeHtml(placeholder)}"
+            >
+            ${isPartnerField ? `<div class="autocomplete-dropdown" id="ac_${escapeHtml(col.id)}"></div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      attachPartnerAutocompleteEvents();
+    }
+
+    function attachPartnerAutocompleteEvents() {
+      const store = getActiveStore();
+      const inputs = document.querySelectorAll('.entry-field-input');
+
+      inputs.forEach(input => {
+        const colType = input.getAttribute('data-col-type');
+        const colId = input.getAttribute('data-col-id');
+        if (colType !== 'partner' && colType !== 'taxId') return;
+
+        const dropdown = document.getElementById(`ac_${colId}`);
+        if (!dropdown) return;
+
+        const updateSuggestions = () => {
+          const query = input.value.trim().toLowerCase();
+          const matched = state.partners.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.taxId.toLowerCase().includes(query)
+          ).slice(0, 8);
+
+          if (matched.length === 0) {
+            dropdown.classList.remove('open');
+            return;
+          }
+
+          dropdown.innerHTML = matched.map(p => `
+            <div class="autocomplete-item" data-name="${escapeHtml(p.name)}" data-tax="${escapeHtml(p.taxId)}">
+              <span class="autocomplete-item-name">${escapeHtml(p.name)}</span>
+              <span class="autocomplete-item-tax">เลขผู้เสียภาษี: ${escapeHtml(p.taxId)} ${p.branch ? `(${escapeHtml(p.branch)})` : ''}</span>
+            </div>
+          `).join('');
+          dropdown.classList.add('open');
+
+          dropdown.querySelectorAll('.autocomplete-item').forEach(item => {
+            item.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              const chosenName = item.getAttribute('data-name');
+              const chosenTax = item.getAttribute('data-tax');
+
+              // Auto-fill both partnerName and taxId columns in form
+              store.columns.forEach(c => {
+                const targetInput = document.getElementById(`entry_${c.id}`);
+                if (!targetInput) return;
+                if (c.type === 'partner') targetInput.value = chosenName;
+                if (c.type === 'taxId') targetInput.value = chosenTax;
+              });
+              dropdown.classList.remove('open');
+            });
+          });
+        };
+
+        input.addEventListener('focus', updateSuggestions);
+        input.addEventListener('input', updateSuggestions);
+        input.addEventListener('blur', () => {
+          setTimeout(() => dropdown.classList.remove('open'), 150);
+        });
+      });
+    }
+
+    /*************************************************************************
+     * RENDER EXCEL TABLE (MATCHING SCREENSHOT)
+     *************************************************************************/
+    function renderExcelTable() {
+      const store = getActiveStore();
+      
+      populateMonthFilterDropdown();
+
+      const table = document.getElementById('excelTaxTable');
+      const bannerCell = document.getElementById('excelBannerCell');
+      const bannerInput = document.getElementById('bannerTitleInput');
+      const colHeaderRow = document.getElementById('excelColHeaderRow');
+      const tbody = document.getElementById('excelTableBody');
+      const tfoot = document.getElementById('excelTableFoot');
+
+      // Apply Theme & Density
+      document.documentElement.style.setProperty('--excel-header-bg', store.themeBg || '#b7d7a8');
+      document.documentElement.style.setProperty('--excel-header-text', store.themeText || '#c00000');
+
+      table.classList.remove('compact', 'spacious', 'striped');
+      if (store.density === 'compact') table.classList.add('compact');
+      if (store.density === 'spacious') table.classList.add('spacious');
+      if (store.striped) table.classList.add('striped');
+
+      // Colspan of banner cell = 1 (ลำดับ) + store.columns.length
+      bannerCell.setAttribute('colspan', String(store.columns.length + 1));
+
+      const monthFilter = document.getElementById('monthFilterSelect')?.value || 'all';
+      if (monthFilter !== 'all') {
+        bannerInput.value = `ยอดซื้อเดือน ${monthFilter}`;
+      } else {
+        bannerInput.value = store.bannerTitle || 'ยอดซื้อเดือน กันยายน 2569';
+      }
+
+      // Render Column Headers: ลำดับ + Dynamic Columns + แก้ไข/ลบ
+      colHeaderRow.innerHTML = `
+        <th style="width: 68px;">ลำดับ</th>
+        ${store.columns.map(col => {
+          const sortIndicator = state.sortColId === col.id
+            ? (state.sortAsc ? ' ▲' : ' ▼')
+            : '';
+          return `
+            <th style="width: ${escapeHtml(col.width || 'auto')};" onclick="toggleSortColumn('${escapeHtml(col.id)}')" title="คลิกเพื่อเรียงลำดับตาม ${escapeHtml(col.label)}">
+              <span class="col-header-inner">${escapeHtml(col.label)}${sortIndicator}</span>
+            </th>
+          `;
+        }).join('')}
+        <th style="width: 110px;">แก้ไข/ลบ</th>
+      `;
+
+      // Filter & Sort rows
+      const searchQ = (document.getElementById('sheetSearchInput')?.value || '').trim().toLowerCase();
+      const dateCol = store.columns.find(c => c.type === 'date');
+
+      let displayRows = store.rows.filter(row => {
+        // Apply month filter
+        if (monthFilter !== 'all' && dateCol) {
+          const rowMonthLabel = getMonthYearLabel(row[dateCol.id]);
+          if (rowMonthLabel !== monthFilter) return false;
+        }
+        // Apply search query filter
+        if (!searchQ) return true;
+        return store.columns.some(col => String(row[col.id] ?? '').toLowerCase().includes(searchQ));
+      });
+
+      if (state.sortColId) {
+        const sortCol = store.columns.find(c => c.id === state.sortColId);
+        displayRows = [...displayRows].sort((a, b) => {
+          const va = a[state.sortColId] ?? '';
+          const vb = b[state.sortColId] ?? '';
+          if (sortCol && sortCol.type === 'number') {
+            return state.sortAsc ? parseNumeric(va) - parseNumeric(vb) : parseNumeric(vb) - parseNumeric(va);
+          }
+          return state.sortAsc
+            ? String(va).localeCompare(String(vb), 'th')
+            : String(vb).localeCompare(String(va), 'th');
+        });
+      }
+
+      if (displayRows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${store.columns.length + 2}" class="empty-state">
+              ยังไม่มีรายการข้อมูลในตารางนี้ — สามารถคีย์ข้อมูลด้านบน หรือกด "นำเข้าข้อมูล Excel ที่เคยคีย์ไว้"
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = displayRows.map((row, index) => {
+          const cellsHtml = store.columns.map(col => {
+            const rawVal = row[col.id] ?? '';
+            let formatted = '';
+            if (col.type === 'number' && rawVal !== '') {
+              formatted = formatNumber(rawVal);
+            } else if (col.type === 'date' && rawVal !== '') {
+              formatted = formatDateDisplay(rawVal);
+            } else {
+              formatted = escapeHtml(rawVal);
+            }
+            const alignClass = col.align === 'right'
+              ? 'cell-right'
+              : col.align === 'center'
+                ? 'cell-center'
+                : 'cell-left';
+
+            return `
+              <td
+                class="${alignClass}"
+                ondblclick="startInlineCellEdit('${escapeHtml(row.id)}', '${escapeHtml(col.id)}', this)"
+                title="ดับเบิลคลิกเพื่อแก้ไขช่องนี้โดยตรง"
+              >${formatted}</td>
+            `;
+          }).join('');
+
+          return `
+            <tr data-row-id="${escapeHtml(row.id)}">
+              <td class="cell-center">${index + 1}</td>
+              ${cellsHtml}
+              <td class="cell-center">
+                <div class="action-links">
+                  <button type="button" class="link-edit" onclick="editRowInForm('${escapeHtml(row.id)}')">แก้ไข</button>
+                  <button type="button" class="link-delete" onclick="deleteTaxRow('${escapeHtml(row.id)}')">ลบ</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Summary Footer Row
+      const footerCells = store.columns.map((col, idx) => {
+        if (col.type === 'number') {
+          const sum = displayRows.reduce((acc, r) => acc + parseNumeric(r[col.id]), 0);
+          return `<td class="cell-right">${formatNumber(sum)}</td>`;
+        }
+        if (idx === 0) {
+          return `<td class="cell-left" colspan="1">รวม (${displayRows.length} รายการ)</td>`;
+        }
+        return `<td></td>`;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="cell-center">รวม</td>
+          ${footerCells}
+          <td></td>
+        </tr>
+      `;
+    }
+
+    window.toggleSortColumn = function(colId) {
+      if (state.sortColId === colId) {
+        state.sortAsc = !state.sortAsc;
+      } else {
+        state.sortColId = colId;
+        state.sortAsc = true;
+      }
+      renderExcelTable();
+    };
+
+    window.startInlineCellEdit = function(rowId, colId, tdElement) {
+      if (tdElement.querySelector('input')) return;
+      const store = getActiveStore();
+      const row = store.rows.find(r => r.id === rowId);
+      const col = store.columns.find(c => c.id === colId);
+      if (!row || !col) return;
+
+      const currentVal = row[colId] ?? '';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'inline-edit-input';
+      input.value = currentVal;
+
+      const commitEdit = () => {
+        const newVal = input.value.trim();
+        row[colId] = col.type === 'number' && newVal !== '' ? parseNumeric(newVal) : newVal;
+
+        // If user edited partnerName and it matches a known partner, fill taxId if empty
+        if (col.type === 'partner') {
+          const matchedPartner = state.partners.find(p => p.name === newVal);
+          if (matchedPartner) {
+            const taxCol = store.columns.find(c => c.type === 'taxId');
+            if (taxCol && !row[taxCol.id]) {
+              row[taxCol.id] = matchedPartner.taxId;
+            }
+          }
+        }
+        saveState();
+        renderExcelTable();
+      };
+
+      input.addEventListener('blur', commitEdit);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          input.blur();
+        } else if (e.key === 'Escape') {
+          renderExcelTable();
+        }
+      });
+
+      tdElement.innerHTML = '';
+      tdElement.appendChild(input);
+      input.focus();
+      input.select();
+    };
+
+    window.editRowInForm = function(rowId) {
+      state.editingRowId = rowId;
+      renderQuickEntryForm();
+      document.getElementById('quickEntryForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.deleteTaxRow = function(rowId) {
+      const store = getActiveStore();
+      store.rows = store.rows.filter(r => r.id !== rowId);
+      if (state.editingRowId === rowId) {
+        state.editingRowId = null;
+      }
+      saveState();
+      renderQuickEntryForm();
+      renderExcelTable();
+      renderStoreSelect();
+    };
+
+    /*************************************************************************
+     * PARTNER DIRECTORY MANAGEMENT & SEARCH
+     *************************************************************************/
+    function renderPartnerDirectory() {
+      document.getElementById('partnerCountText').textContent = String(state.partners.length);
+      const searchQ = (document.getElementById('partnerSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = state.partners.filter(p => {
+        if (!searchQ) return true;
+        return p.name.toLowerCase().includes(searchQ) ||
+               p.taxId.toLowerCase().includes(searchQ) ||
+               (p.branch || '').toLowerCase().includes(searchQ);
+      });
+
+      const tbody = document.getElementById('partnerTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty-state">ไม่พบข้อมูลพาร์ทเนอร์ที่ค้นหา</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p, idx) => `
+        <tr>
+          <td class="cell-center">${idx + 1}</td>
+          <td class="cell-left"><strong>${escapeHtml(p.name)}</strong></td>
+          <td class="cell-center">${escapeHtml(p.taxId)}</td>
+          <td class="cell-center">${escapeHtml(p.branch || '-')}</td>
+          <td class="cell-center">
+            <div class="action-links">
+              <button type="button" class="link-edit" onclick="startEditPartner('${escapeHtml(p.id)}')">แก้ไข</button>
+              <button type="button" class="link-delete" onclick="deletePartner('${escapeHtml(p.id)}')">ลบ</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.startEditPartner = function(partnerId) {
+      const partner = state.partners.find(p => p.id === partnerId);
+      if (!partner) return;
+      document.getElementById('partnerEditId').value = partner.id;
+      document.getElementById('partnerNameInput').value = partner.name;
+      document.getElementById('partnerTaxIdInput').value = partner.taxId;
+      document.getElementById('partnerBranchInput').value = partner.branch || '';
+      document.getElementById('btnSavePartner').textContent = 'บันทึกการแก้ไขพาร์ทเนอร์';
+      document.getElementById('btnCancelPartnerEdit').style.display = 'inline-flex';
+      document.getElementById('partnerNameInput').focus();
+    };
+
+    window.deletePartner = function(partnerId) {
+      state.partners = state.partners.filter(p => p.id !== partnerId);
+      saveState();
+      renderPartnerDirectory();
+      renderQuickEntryForm();
+    };
+
+    function upsertPartnerFromRow(name, taxId) {
+      const cleanName = String(name || '').trim();
+      const cleanTax = String(taxId || '').trim();
+      if (!cleanName) return;
+      const existing = state.partners.find(
+        p => p.name.toLowerCase() === cleanName.toLowerCase() ||
+             (cleanTax && cleanTax !== 'ID#--' && p.taxId.toLowerCase() === cleanTax.toLowerCase())
+      );
+      if (existing) {
+        if (cleanTax && (!existing.taxId || existing.taxId === 'ID#--')) {
+          existing.taxId = cleanTax;
+        }
+      } else {
+        state.partners.push({
+          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: cleanName,
+          taxId: cleanTax || 'ID#--',
+          branch: 'สำนักงานใหญ่'
+        });
+      }
+    }
+
+    /*************************************************************************
+     * CUSTOMIZE TABLE & HEADERS MODAL
+     *************************************************************************/
+    let draftColumns = [];
+    let draftThemeBg = '#b7d7a8';
+    let draftThemeText = '#c00000';
+
+    function openCustomizeTableModal() {
+      const store = getActiveStore();
+      draftColumns = JSON.parse(JSON.stringify(store.columns));
+      draftThemeBg = store.themeBg || '#b7d7a8';
+      draftThemeText = store.themeText || '#c00000';
+
+      document.getElementById('modalBannerTitle').value = store.bannerTitle || '';
+      document.getElementById('tableDensitySelect').value = store.density || 'normal';
+      document.getElementById('tableStripedCheckbox').checked = Boolean(store.striped);
+
+      document.querySelectorAll('#themeSwatchGroup .theme-swatch').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-bg') === draftThemeBg);
+      });
+
+      renderDraftColumnList();
+      openModal('customizeTableModal');
+    }
+
+    function renderDraftColumnList() {
+      const list = document.getElementById('colManagerList');
+      list.innerHTML = draftColumns.map((col, idx) => `
+        <div class="col-manager-item">
+          <span style="font-weight:700; text-align:center;">#${idx + 1}</span>
+          <input type="text" class="input" value="${escapeHtml(col.label)}" onchange="updateDraftCol(${idx}, 'label', this.value)" placeholder="ชื่อหัวข้อคอลัมน์">
+          <select class="select" onchange="updateDraftCol(${idx}, 'type', this.value)">
+            <option value="text" ${col.type === 'text' ? 'selected' : ''}>ข้อความทั่วไป</option>
+            <option value="date" ${col.type === 'date' ? 'selected' : ''}>วันที่ (ปฏิทิน)</option>
+            <option value="partner" ${col.type === 'partner' ? 'selected' : ''}>ชื่อพาร์ทเนอร์ (ค้นหาอัตโนมัติ)</option>
+            <option value="taxId" ${col.type === 'taxId' ? 'selected' : ''}>เลขผู้เสียภาษี</option>
+            <option value="number" ${col.type === 'number' ? 'selected' : ''}>ตัวเลข / จำนวนเงิน (รวมยอด)</option>
+          </select>
+          <select class="select" onchange="updateDraftCol(${idx}, 'align', this.value)">
+            <option value="left" ${col.align === 'left' ? 'selected' : ''}>ชิดซ้าย</option>
+            <option value="center" ${col.align === 'center' ? 'selected' : ''}>กึ่งกลาง</option>
+            <option value="right" ${col.align === 'right' ? 'selected' : ''}>ชิดขวา</option>
+          </select>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="moveDraftCol(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="moveDraftCol(${idx}, 1)" ${idx === draftColumns.length - 1 ? 'disabled' : ''}>↓</button>
+            ${draftColumns.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="removeDraftCol(${idx})">ลบ</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateDraftCol = function(idx, key, val) {
+      if (!draftColumns[idx]) return;
+      draftColumns[idx][key] = val;
+      if (key === 'type' && val === 'number') {
+        draftColumns[idx].align = 'right';
+        renderDraftColumnList();
+      }
+    };
+
+    window.moveDraftCol = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= draftColumns.length) return;
+      const temp = draftColumns[idx];
+      draftColumns[idx] = draftColumns[target];
+      draftColumns[target] = temp;
+      renderDraftColumnList();
+    };
+
+    window.removeDraftCol = function(idx) {
+      if (draftColumns.length <= 1) return;
+      draftColumns.splice(idx, 1);
+      renderDraftColumnList();
+    };
+
+    /*************************************************************************
+     * IMPORT & EXPORT EXCEL (.xlsx / .csv / Clipboard)
+     *************************************************************************/
+    let parsedImportRows = [];
+
+    function parseRawGridToStoreRows(gridRows) {
+      const store = getActiveStore();
+      if (!Array.isArray(gridRows) || gridRows.length === 0) return [];
+
+      // Filter out completely empty rows or banner rows
+      const nonEmpty = gridRows.filter(r => Array.isArray(r) && r.some(c => String(c ?? '').trim() !== ''));
+      if (nonEmpty.length === 0) return [];
+
+      // Detect if there's a header row containing column names or "ลำดับ"
+      let startIdx = 0;
+      for (let i = 0; i < Math.min(3, nonEmpty.length); i++) {
+        const rowText = nonEmpty[i].map(c => String(c ?? '').trim()).join(' ');
+        if (rowText.includes('ลำดับ') || rowText.includes('เลขผู้เสียภาษี') || rowText.includes('ยอดซื้อ')) {
+          startIdx = i + 1;
+        } else if (nonEmpty[i].filter(c => String(c ?? '').trim() !== '').length <= 2 && rowText.includes('ยอดซื้อเดือน')) {
+          startIdx = i + 1;
+        }
+      }
+
+      const result = [];
+      for (let i = startIdx; i < nonEmpty.length; i++) {
+        const cells = nonEmpty[i].map(c => String(c ?? '').trim());
+        // Skip summary row if first cell is "รวม"
+        if (cells[0] === 'รวม' || cells[1] === 'รวม') continue;
+
+        // Determine if column 0 is row index number (1, 2, 3...) when cells length > store.columns.length
+        const offset = (cells.length >= store.columns.length + 1 && /^\d+$/.test(cells[0])) ? 1 : 0;
+
+        const rowObj = {
+          id: 'imp_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5)
+        };
+
+        store.columns.forEach((col, colIndex) => {
+          const rawCell = cells[colIndex + offset] ?? '';
+          rowObj[col.id] = col.type === 'number' && rawCell !== '' ? parseNumeric(rawCell) : rawCell;
+        });
+
+        result.push(rowObj);
+      }
+      return result;
+    }
+
+    function exportCurrentStoreToExcel() {
+      const store = getActiveStore();
+      document.getElementById('exportStoreNameText').textContent = store.name;
+      populateExportMonthsDropdown();
+      openModal('exportExcelOptionsModal');
+    }
+
+    function executeExcelExport() {
+      const store = getActiveStore();
+      const scope = document.querySelector('input[name="excelExportScope"]:checked')?.value || 'all_single';
+      const selectedMonth = document.getElementById('exportSelectMonth').value;
+
+      if (typeof XLSX === 'undefined') {
+        copyTableToClipboard();
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      const getHeaders = (cols) => ['ลำดับ', ...cols.map(c => c.label)];
+      const getRowDataArray = (rows, cols) => rows.map((row, idx) => [
+        idx + 1,
+        ...cols.map(col => col.type === 'number' ? parseNumeric(row[col.id]) : (col.type === 'date' ? formatDateDisplay(row[col.id]) : (row[col.id] ?? '')))
+      ]);
+      const getTotalRowArray = (rows, cols) => [
+        'รวม',
+        ...cols.map(col => {
+          if (col.type === 'number') {
+            return rows.reduce((sum, r) => sum + parseNumeric(r[col.id]), 0);
+          }
+          return '';
+        })
+      ];
+
+      if (scope === 'all_single') {
+        const headers = getHeaders(store.columns);
+        const dataRows = getRowDataArray(store.rows, store.columns);
+        const totalRow = getTotalRowArray(store.rows, store.columns);
+
+        const sheetAoA = [
+          [store.bannerTitle || 'รายงานภาษี'],
+          headers,
+          ...dataRows,
+          totalRow
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(sheetAoA);
+        XLSX.utils.book_append_sheet(wb, ws, 'TaxReport_All');
+
+      } else if (scope === 'single_month') {
+        const dateCol = store.columns.find(c => c.type === 'date');
+        const filteredRows = store.rows.filter(row => {
+          if (!dateCol) return false;
+          return getMonthYearLabel(row[dateCol.id]) === selectedMonth;
+        });
+
+        if (filteredRows.length === 0) {
+          alert('ไม่พบข้อมูลของเดือนที่เลือก');
+          return;
+        }
+
+        const headers = getHeaders(store.columns);
+        const dataRows = getRowDataArray(filteredRows, store.columns);
+        const totalRow = getTotalRowArray(filteredRows, store.columns);
+
+        const sheetAoA = [
+          [`${store.bannerTitle || 'รายงานภาษี'} - ${selectedMonth}`],
+          headers,
+          ...dataRows,
+          totalRow
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(sheetAoA);
+        const safeSheetName = selectedMonth.replace(/[\\/:*?"<>|]/g, '_').slice(0, 31);
+        XLSX.utils.book_append_sheet(wb, ws, safeSheetName || 'FilteredReport');
+
+      } else if (scope === 'by_month') {
+        const dateCol = store.columns.find(c => c.type === 'date');
+        const groups = {};
+
+        store.rows.forEach(row => {
+          const mLabel = dateCol && row[dateCol.id] ? getMonthYearLabel(row[dateCol.id]) : 'ไม่ระบุวันที่';
+          if (!groups[mLabel]) groups[mLabel] = [];
+          groups[mLabel].push(row);
+        });
+
+        Object.keys(groups).forEach(mLabel => {
+          const groupRows = groups[mLabel];
+          const headers = getHeaders(store.columns);
+          const dataRows = getRowDataArray(groupRows, store.columns);
+          const totalRow = getTotalRowArray(groupRows, store.columns);
+
+          const sheetAoA = [
+            [`${store.bannerTitle || 'รายงานภาษี'} - ${mLabel}`],
+            headers,
+            ...dataRows,
+            totalRow
+          ];
+
+          const ws = XLSX.utils.aoa_to_sheet(sheetAoA);
+          const safeSheetName = mLabel.replace(/[\\/:*?"<>|]/g, '_').slice(0, 31);
+          XLSX.utils.book_append_sheet(wb, ws, safeSheetName || 'MonthlyReport');
+        });
+      }
+
+      const safeFilename = (store.bannerTitle || 'tax_report').replace(/[\\/:*?"<>|]/g, '_') + '.xlsx';
+      try {
+        XLSX.writeFile(wb, safeFilename);
+        closeModal('exportExcelOptionsModal');
+      } catch (err) {
+        copyTableToClipboard();
+        closeModal('exportExcelOptionsModal');
+      }
+    }
+
+    async function copyTableToClipboard() {
+      const store = getActiveStore();
+      const monthFilter = document.getElementById('monthFilterSelect')?.value || 'all';
+      const searchQ = (document.getElementById('sheetSearchInput')?.value || '').trim().toLowerCase();
+      const dateCol = store.columns.find(c => c.type === 'date');
+
+      const displayRows = store.rows.filter(row => {
+        if (monthFilter !== 'all' && dateCol) {
+          const rowMonthLabel = getMonthYearLabel(row[dateCol.id]);
+          if (rowMonthLabel !== monthFilter) return false;
+        }
+        if (!searchQ) return true;
+        return store.columns.some(col => String(row[col.id] ?? '').toLowerCase().includes(searchQ));
+      });
+
+      const titleText = monthFilter !== 'all' ? `ยอดซื้อเดือน ${monthFilter}` : (store.bannerTitle || 'ยอดซื้อเดือน กันยายน 2569');
+      const themeBg = store.themeBg || '#b7d7a8';
+      const themeText = store.themeText || '#c00000';
+
+      let html = `<table style="border-collapse: collapse; font-family: sans-serif;">`;
+      html += `<tr><th colspan="${store.columns.length + 1}" style="background-color: ${themeBg}; color: ${themeText}; font-size: 16pt; font-weight: bold; text-align: center; border: 1px solid #333333; padding: 10px;">${escapeHtml(titleText)}</th></tr>`;
+      html += `<tr>`;
+      html += `<th style="background-color: #ffffff; color: #000000; font-weight: bold; border: 1px solid #333333; text-align: center; padding: 6px;">ลำดับ</th>`;
+      store.columns.forEach(col => {
+        html += `<th style="background-color: #ffffff; color: #000000; font-weight: bold; border: 1px solid #333333; text-align: center; padding: 6px;">${escapeHtml(col.label)}</th>`;
+      });
+      html += `</tr>`;
+
+      displayRows.forEach((row, idx) => {
+        html += `<tr>`;
+        html += `<td style="border: 1px solid #333333; text-align: center; padding: 6px;">${idx + 1}</td>`;
+        store.columns.forEach(col => {
+          const rawVal = row[col.id] ?? '';
+          let formatted = rawVal;
+          let align = col.align || 'left';
+          if (col.type === 'number' && rawVal !== '') {
+            formatted = formatNumber(rawVal);
+          } else if (col.type === 'date' && rawVal !== '') {
+            formatted = formatDateDisplay(rawVal);
+          }
+          html += `<td style="border: 1px solid #333333; text-align: ${align}; padding: 6px;">${escapeHtml(formatted)}</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `<tr>`;
+      html += `<td style="border: 1px solid #333333; text-align: center; font-weight: bold; padding: 6px;">รวม</td>`;
+      store.columns.forEach((col, idx) => {
+        if (col.type === 'number') {
+          const sum = displayRows.reduce((acc, r) => acc + parseNumeric(r[col.id]), 0);
+          html += `<td style="border: 1px solid #333333; text-align: right; font-weight: bold; padding: 6px;">${formatNumber(sum)}</td>`;
+        } else if (idx === 0) {
+          html += `<td style="border: 1px solid #333333; text-align: left; font-weight: bold; padding: 6px;">รวม (${displayRows.length} รายการ)</td>`;
+        } else {
+          html += `<td style="border: 1px solid #333333; padding: 6px;"></td>`;
+        }
+      });
+      html += `</tr>`;
+      html += `</table>`;
+
+      const plainHeaders = ['ลำดับ', ...store.columns.map(c => c.label)].join('\t');
+      const plainLines = displayRows.map((row, idx) => {
+        const vals = store.columns.map(c => c.type === 'number' ? formatNumber(row[c.id]) : (row[c.id] ?? ''));
+        return [idx + 1, ...vals].join('\t');
+      });
+      const plainText = [titleText, plainHeaders, ...plainLines].join('\n');
+
+      try {
+        const clipboardItem = new ClipboardItem({
+          'text/plain': new Blob([plainText], { type: 'text/plain;charset=utf-8' }),
+          'text/html': new Blob([html], { type: 'text/html;charset=utf-8' })
+        });
+        await navigator.clipboard.write([clipboardItem]);
+
+        const btn = document.getElementById('btnCopyTableClipboard');
+        const originalText = btn.textContent;
+        btn.textContent = 'คัดลอกพร้อมสีและดีไซน์แล้ว! (นำไปวางใน Excel ได้เลย)';
+        setTimeout(() => { btn.textContent = originalText; }, 3000);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(plainText);
+        }
+        const btn = document.getElementById('btnCopyTableClipboard');
+        const originalText = btn.textContent;
+        btn.textContent = 'คัดลอกตารางเป็นข้อความแล้ว';
+        setTimeout(() => { btn.textContent = originalText; }, 3000);
+      }
+    }
+
+    /*************************************************************************
+     * FIREBASE FIRESTORE INTEGRATION & DATA STRUCTURE
+     *************************************************************************/
+    function updateFirebaseStatusUI() {
+      const dot = document.getElementById('firebaseStatusDot');
+      const label = document.getElementById('firebaseStatusLabel');
+      const cfg = state.firebaseConfig || {};
+
+      if (cfg.connected && cfg.projectId) {
+        dot.classList.add('connected');
+        label.textContent = `เชื่อมต่อ Firebase: ${cfg.projectId}`;
+      } else {
+        dot.classList.remove('connected');
+        label.textContent = 'โหมดบันทึกในเครื่อง (พร้อมเชื่อม Firebase)';
+      }
+
+      document.getElementById('fbProjectId').value = cfg.projectId || '';
+      document.getElementById('fbApiKey').value = cfg.apiKey || '';
+      document.getElementById('fbAuthDomain').value = cfg.authDomain || '';
+      document.getElementById('fbAppId').value = cfg.appId || '';
+    }
+
+    function updateFirebaseSchemaView() {
+      const store = getActiveStore();
+      const schemaPayload = {
+        firestoreCollections: {
+          stores: {
+            [store.id]: {
+              name: store.name,
+              storeTaxId: store.storeTaxId,
+              bannerTitle: store.bannerTitle,
+              theme: { bg: store.themeBg, text: store.themeText, density: store.density },
+              columns: store.columns,
+              updatedAt: new Date().toISOString()
+            }
+          },
+          partners: state.partners.slice(0, 3),
+          tax_entries: {
+            [store.id]: store.rows.slice(0, 3)
+          }
+        }
+      };
+      const el = document.getElementById('firebaseSchemaPreview');
+      if (el) {
+        el.textContent = JSON.stringify(schemaPayload, null, 2);
+      }
+    }
+
+    async function syncStoreToFirestoreREST(showFeedback = true) {
+      const cfg = state.firebaseConfig;
+      const msgEl = document.getElementById('firebaseConnectMessage');
+      if (!cfg || !cfg.projectId || !cfg.apiKey) {
+        if (showFeedback && msgEl) {
+          msgEl.style.color = '#dc2626';
+          msgEl.textContent = 'กรุณาระบุ Project ID และ Web API Key ก่อนซิงค์ข้อมูล';
+        }
+        return;
+      }
+
+      const url = 'https://' + 'firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/tax_app_workspaces/main_workspace?key=' + encodeURIComponent(cfg.apiKey);
+      const body = {
+        fields: {
+          payloadJson: { stringValue: JSON.stringify({ stores: state.stores, partners: state.partners }) },
+          updatedAt: { stringValue: new Date().toISOString() }
+        }
+      };
+
+      try {
+        if (showFeedback && msgEl) {
+          msgEl.style.color = '#2563eb';
+          msgEl.textContent = 'กำลังซิงค์ข้อมูลไปยัง Cloud Firestore...';
+        }
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (res.ok) {
+          if (showFeedback && msgEl) {
+            msgEl.style.color = '#15803d';
+            msgEl.textContent = 'ซิงค์ข้อมูลร้านค้า พาร์ทเนอร์ และตารางภาษีขึ้น Firebase Firestore สำเร็จ';
+          }
+        } else {
+          if (showFeedback && msgEl) {
+            msgEl.style.color = '#d97706';
+            msgEl.textContent = 'บันทึกโครงสร้าง Firebase แล้ว (ตรวจสอบสิทธิ์ Firestore Rules หากต้องการเขียนข้อมูลออนไลน์)';
+          }
+        }
+      } catch (err) {
+        if (showFeedback && msgEl) {
+          msgEl.style.color = '#d97706';
+          msgEl.textContent = 'บันทึกการตั้งค่า Firebase ลงระบบแล้ว พร้อมทำงานแบบ Offline-first';
+        }
+      }
+    }
+
+    async function pullFromFirestoreREST() {
+      const cfg = state.firebaseConfig;
+      const msgEl = document.getElementById('firebaseConnectMessage');
+      if (!cfg || !cfg.projectId || !cfg.apiKey) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'กรุณาตั้งค่า Project ID และ Web API Key ก่อนดึงข้อมูล';
+        return;
+      }
+
+      const url = 'https://' + 'firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/tax_app_workspaces/main_workspace?key=' + encodeURIComponent(cfg.apiKey);
+      try {
+        msgEl.style.color = '#2563eb';
+        msgEl.textContent = 'กำลังดึงข้อมูลจาก Cloud Firestore...';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Not found');
+        const doc = await res.json();
+        const rawJson = doc?.fields?.payloadJson?.stringValue;
+        if (rawJson) {
+          const parsed = JSON.parse(rawJson);
+          if (Array.isArray(parsed.stores)) state.stores = parsed.stores;
+          if (Array.isArray(parsed.partners)) state.partners = parsed.partners;
+          saveState();
+          renderAll();
+          msgEl.style.color = '#15803d';
+          msgEl.textContent = 'ดึงข้อมูลล่าสุดจาก Firebase Firestore สำเร็จ';
+        }
+      } catch (e) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'ยังไม่มีเอกสารใน Firestore หรือยังไม่ได้เปิดสิทธิ์อ่านสาธารณะใน Firestore Rules';
+      }
+    }
+
+    /*************************************************************************
+     * MODAL HELPERS & EVENT LISTENERS
+     *************************************************************************/
+    function openModal(id) {
+      document.getElementById(id)?.classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove('open');
+    }
+
+    function renderAll() {
+      renderStoreSelect();
+      renderQuickEntryForm();
+      renderExcelTable();
+      renderPartnerDirectory();
+      updateFirebaseStatusUI();
+      updateFirebaseSchemaView();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Tab Switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const tabId = btn.getAttribute('data-tab');
+          document.getElementById(tabId)?.classList.add('active');
+        });
+      });
+
+      // Firebase Status Pill clicks to Firebase tab
+      document.getElementById('btnFirebaseStatusPill').addEventListener('click', () => {
+        document.querySelector('.tab-btn[data-tab="firebaseView"]').click();
+      });
+
+      // Store Selector Change
+      document.getElementById('activeStoreSelect').addEventListener('change', (e) => {
+        state.activeStoreId = e.target.value;
+        state.editingRowId = null;
+        saveState();
+        renderAll();
+      });
+
+      // Manage Stores Modal
+      document.getElementById('btnManageStores').addEventListener('click', () => {
+        renderManageStoresModal();
+        openModal('manageStoresModal');
+      });
+
+      document.getElementById('addStoreForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('newStoreNameInput');
+        const taxInput = document.getElementById('newStoreTaxIdInput');
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        const newStore = {
+          id: 'store_' + Date.now(),
+          name,
+          storeTaxId: taxInput.value.trim(),
+          bannerTitle: `ยอดซื้อเดือน กันยายน 2569 (${name})`,
+          themeBg: '#b7d7a8',
+          themeText: '#c00000',
+          density: 'normal',
+          striped: false,
+          columns: JSON.parse(JSON.stringify(DEFAULT_COLUMNS)),
+          rows: []
+        };
+        state.stores.push(newStore);
+        state.activeStoreId = newStore.id;
+        nameInput.value = '';
+        taxInput.value = '';
+        saveState();
+        renderAll();
+        renderManageStoresModal();
+      });
+
+      // Inline Banner Title Change
+      document.getElementById('bannerTitleInput').addEventListener('change', (e) => {
+        const store = getActiveStore();
+        store.bannerTitle = e.target.value.trim() || 'รายงานภาษี';
+        saveState();
+      });
+
+      // Search inside Excel Table
+      document.getElementById('sheetSearchInput').addEventListener('input', () => {
+        renderExcelTable();
+      });
+
+      document.getElementById('monthFilterSelect').addEventListener('change', () => {
+        renderExcelTable();
+      });
+
+      // Quick Entry Form Submit (Add or Update Row)
+      document.getElementById('quickEntryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const store = getActiveStore();
+        const inputs = document.querySelectorAll('.entry-field-input');
+        const rowData = {};
+        let hasValue = false;
+
+        inputs.forEach(inp => {
+          const colId = inp.getAttribute('data-col-id');
+          const colType = inp.getAttribute('data-col-type');
+          const rawVal = inp.value.trim();
+          if (rawVal !== '') hasValue = true;
+          rowData[colId] = colType === 'number' && rawVal !== '' ? parseNumeric(rawVal) : rawVal;
+        });
+
+        if (!hasValue) return;
+
+        // Automatically add new partner to Partner Directory if both partner & taxId exist
+        const partnerCol = store.columns.find(c => c.type === 'partner');
+        const taxCol = store.columns.find(c => c.type === 'taxId');
+        if (partnerCol && rowData[partnerCol.id]) {
+          upsertPartnerFromRow(rowData[partnerCol.id], taxCol ? rowData[taxCol.id] : '');
+        }
+
+        if (state.editingRowId) {
+          const idx = store.rows.findIndex(r => r.id === state.editingRowId);
+          if (idx !== -1) {
+            store.rows[idx] = Object.assign({ id: state.editingRowId }, rowData);
+          }
+          state.editingRowId = null;
+        } else {
+          store.rows.push(Object.assign({ id: 'row_' + Date.now() }, rowData));
+        }
+
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnCancelEditRow').addEventListener('click', () => {
+        state.editingRowId = null;
+        renderQuickEntryForm();
+      });
+
+      // Customize Table & Columns Modal
+      document.getElementById('btnCustomizeTable').addEventListener('click', openCustomizeTableModal);
+
+      document.querySelectorAll('#themeSwatchGroup .theme-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#themeSwatchGroup .theme-swatch').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          draftThemeBg = btn.getAttribute('data-bg');
+          draftThemeText = btn.getAttribute('data-text');
+        });
+      });
+
+      document.getElementById('btnAddCustomColumn').addEventListener('click', () => {
+        draftColumns.push({
+          id: 'col_' + Date.now(),
+          label: 'คอลัมน์ใหม่',
+          type: 'text',
+          align: 'center',
+          width: 'auto'
+        });
+        renderDraftColumnList();
+      });
+
+      document.getElementById('btnResetDefaultColumns').addEventListener('click', () => {
+        draftColumns = JSON.parse(JSON.stringify(DEFAULT_COLUMNS));
+        draftThemeBg = '#b7d7a8';
+        draftThemeText = '#c00000';
+        renderDraftColumnList();
+      });
+
+      document.getElementById('btnSaveTableCustomization').addEventListener('click', () => {
+        const store = getActiveStore();
+        store.bannerTitle = document.getElementById('modalBannerTitle').value.trim() || store.bannerTitle;
+        store.themeBg = draftThemeBg;
+        store.themeText = draftThemeText;
+        store.density = document.getElementById('tableDensitySelect').value;
+        store.striped = document.getElementById('tableStripedCheckbox').checked;
+        store.columns = JSON.parse(JSON.stringify(draftColumns));
+        saveState();
+        renderAll();
+        closeModal('customizeTableModal');
+      });
+
+      // Import Excel / CSV / Paste Modal
+      document.getElementById('btnOpenImportModal').addEventListener('click', () => {
+        parsedImportRows = [];
+        document.getElementById('excelFileInput').value = '';
+        document.getElementById('excelPasteTextarea').value = '';
+        document.getElementById('importPreviewStatus').textContent = '';
+        openModal('importExcelModal');
+      });
+
+      document.getElementById('excelFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const data = new Uint8Array(evt.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[firstSheet];
+            const grid = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+            parsedImportRows = parseRawGridToStoreRows(grid);
+            document.getElementById('importPreviewStatus').textContent =
+              `อ่านไฟล์ "${file.name}" สำเร็จ: พบข้อมูลพร้อมนำเข้า ${parsedImportRows.length} รายการ`;
+          } catch (err) {
+            document.getElementById('importPreviewStatus').textContent =
+              'ไม่สามารถอ่านไฟล์นี้ได้ กรุณาตรวจสอบว่าเป็นไฟล์ .xlsx หรือ .csv';
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        const pasteText = document.getElementById('excelPasteTextarea').value.trim();
+        if (pasteText && parsedImportRows.length === 0) {
+          const grid = pasteText.split(/\r?\n/).map(line =>
+            line.includes('\t') ? line.split('\t') : line.split(',')
+          );
+          parsedImportRows = parseRawGridToStoreRows(grid);
+        }
+
+        if (parsedImportRows.length === 0) {
+          document.getElementById('importPreviewStatus').textContent =
+            'กรุณาเลือกไฟล์ Excel หรือวางข้อมูลในช่องข้อความก่อนกดนำเข้า';
+          return;
+        }
+
+        const store = getActiveStore();
+        const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'append';
+        const autoPartner = document.getElementById('importAutoSavePartners').checked;
+
+        if (mode === 'replace') {
+          store.rows = parsedImportRows;
+        } else {
+          store.rows = [...store.rows, ...parsedImportRows];
+        }
+
+        if (autoPartner) {
+          const partnerCol = store.columns.find(c => c.type === 'partner');
+          const taxCol = store.columns.find(c => c.type === 'taxId');
+          if (partnerCol) {
+            parsedImportRows.forEach(r => {
+              upsertPartnerFromRow(r[partnerCol.id], taxCol ? r[taxCol.id] : '');
+            });
+          }
+        }
+
+        saveState();
+        renderAll();
+        closeModal('importExcelModal');
+      });
+
+      // Export Excel & Copy
+      document.getElementById('btnExportExcel').addEventListener('click', exportCurrentStoreToExcel);
+      document.getElementById('btnConfirmExportExcel').addEventListener('click', executeExcelExport);
+      document.getElementById('btnCopyTableClipboard').addEventListener('click', copyTableToClipboard);
+
+      // Partner Management Events
+      document.getElementById('partnerSearchInput').addEventListener('input', renderPartnerDirectory);
+
+      document.getElementById('partnerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('partnerEditId').value;
+        const name = document.getElementById('partnerNameInput').value.trim();
+        let taxId = document.getElementById('partnerTaxIdInput').value.trim();
+        const branch = document.getElementById('partnerBranchInput').value.trim();
+        if (!name || !taxId) return;
+
+        if (!taxId.startsWith('ID#') && /^\d/.test(taxId)) {
+          taxId = 'ID#' + taxId;
+        }
+
+        if (editId) {
+          const p = state.partners.find(item => item.id === editId);
+          if (p) {
+            p.name = name;
+            p.taxId = taxId;
+            p.branch = branch;
+          }
+        } else {
+          state.partners.push({
+            id: 'p_' + Date.now(),
+            name,
+            taxId,
+            branch
+          });
+        }
+
+        document.getElementById('partnerEditId').value = '';
+        document.getElementById('partnerNameInput').value = '';
+        document.getElementById('partnerTaxIdInput').value = '';
+        document.getElementById('partnerBranchInput').value = '';
+        document.getElementById('btnSavePartner').textContent = '+ บันทึกพาร์ทเนอร์';
+        document.getElementById('btnCancelPartnerEdit').style.display = 'none';
+
+        saveState();
+        renderPartnerDirectory();
+        renderQuickEntryForm();
+      });
+
+      document.getElementById('btnCancelPartnerEdit').addEventListener('click', () => {
+        document.getElementById('partnerEditId').value = '';
+        document.getElementById('partnerNameInput').value = '';
+        document.getElementById('partnerTaxIdInput').value = '';
+        document.getElementById('partnerBranchInput').value = '';
+        document.getElementById('btnSavePartner').textContent = '+ บันทึกพาร์ทเนอร์';
+        document.getElementById('btnCancelPartnerEdit').style.display = 'none';
+      });
+
+      // Firebase Config Form
+      document.getElementById('firebaseConfigForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.firebaseConfig = {
+          projectId: document.getElementById('fbProjectId').value.trim(),
+          apiKey: document.getElementById('fbApiKey').value.trim(),
+          authDomain: document.getElementById('fbAuthDomain').value.trim(),
+          appId: document.getElementById('fbAppId').value.trim(),
+          connected: Boolean(document.getElementById('fbProjectId').value.trim())
+        };
+        saveState();
+        updateFirebaseStatusUI();
+        syncStoreToFirestoreREST(true);
+      });
+
+      document.getElementById('btnDisconnectFirebase').addEventListener('click', () => {
+        state.firebaseConfig.connected = false;
+        saveState();
+        updateFirebaseStatusUI();
+        const msgEl = document.getElementById('firebaseConnectMessage');
+        msgEl.style.color = 'var(--muted)';
+        msgEl.textContent = 'สลับกลับโหมดบันทึกข้อมูลในเครื่องเรียบร้อยแล้ว';
+      });
+
+      document.getElementById('btnSyncToFirebase').addEventListener('click', () => syncStoreToFirestoreREST(true));
+      document.getElementById('btnPullFromFirebase').addEventListener('click', pullFromFirestoreREST);
+
+      // Modal Close Buttons & Backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
     });
-
-    // ปรับยอดคงเหลือปัจจุบันตามรายการที่บันทึก
-    updates[`${ROOT}/inventory/${index}/stock`]=nextStock;
-    updates[`${ROOT}/inventory/${index}/total7Days`]=
-      Number((num(item.total7Days)+used).toFixed(2));
-
-    // ล้างช่องประจำวันเฉพาะเมื่อบันทึกของวันนี้
-    if(isCurrentDate){
-      updates[`${ROOT}/inventory/${index}/buyQty`]=0;
-      updates[`${ROOT}/inventory/${index}/usedToday`]=0;
-    }
-  }
-
-  const log={
-    date,
-    updatedBy:currentUser||"ไม่ระบุชื่อ",
-    updatedAt:new Date().toISOString(),
-    inventory:logged
-  };
-  updates[`${ROOT}/dailyLogs/${date}`]=log;
-
-  await db.ref().update(updates);
-
-  // อัปเดตข้อมูลสินค้าโดยไม่ล้างช่องของวันนี้เมื่อลงย้อนหลัง
-  baseInventory=baseInventory.map((item,index)=>({
-    ...item,
-    stock:logged[index].stock,
-    total7Days:logged[index].total7Days,
-    buyQty:isCurrentDate?0:num(item.buyQty),
-    usedToday:isCurrentDate?0:num(item.usedToday)
-  }));
-
-  inventory=baseInventory.map(item=>({...item}));
-  loadedDailyLog=log;
-  historyEditMode=false;
-
-  alert(`บันทึกวันที่ ${date} เรียบร้อย`);
-}
-async function saveCorrection(date,oldLog){
-  const oldItems=cleanItems(oldLog.inventory),corrected=[],updates={};
-  oldItems.forEach((x,i)=>{
-    const d=dailyDraft[i]||{received:0,used:0},r=Math.max(0,num(d.received)),u=Math.max(0,num(d.used));
-    const stockDelta=(r-num(x.buyQty))-(u-num(x.usedToday)),usedDelta=u-num(x.usedToday);
-    corrected.push({...x,stock:Math.max(0,Number((num(x.stock)+stockDelta).toFixed(2))),total7Days:Math.max(0,Number((num(x.total7Days)+usedDelta).toFixed(2))),buyQty:r,usedToday:u});
-    const j=findCurrentIndex(x,i);
-    if(j>=0){const cur=baseInventory[j],stock=Math.max(0,Number((num(cur.stock)+stockDelta).toFixed(2))),total7Days=Math.max(0,Number((num(cur.total7Days)+usedDelta).toFixed(2)));baseInventory[j]={...cur,stock,total7Days};updates[`${ROOT}/inventory/${j}/stock`]=stock;updates[`${ROOT}/inventory/${j}/total7Days`]=total7Days}
-  });
-  const log={...oldLog,date,updatedBy:currentUser||"ไม่ระบุชื่อ",updatedAt:new Date().toISOString(),inventory:corrected};updates[`${ROOT}/dailyLogs/${date}`]=log;
-  await db.ref().update(updates);loadedDailyLog=log;historyEditMode=false;inventory=isToday()?baseInventory.map(x=>({...x})):corrected.map(x=>({...x}));
-  dailyDraft={};corrected.forEach((x,i)=>dailyDraft[i]={received:num(x.buyQty),used:num(x.usedToday)});alert(`แก้ไขบันทึกวันที่ ${date} และปรับสต็อกตามส่วนต่างแล้ว`);
-}
-
-function compressImage(file){
-  return new Promise((resolve,reject)=>{
-    if(!file||!file.type.startsWith("image/")){reject(new Error("กรุณาเลือกไฟล์รูปภาพ"));return}
-    const reader=new FileReader();reader.onerror=()=>reject(new Error("อ่านรูปไม่สำเร็จ"));
-    reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("เปิดรูปไม่สำเร็จ"));img.onload=()=>{const max=450,s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.55))};img.src=reader.result};
-    reader.readAsDataURL(file);
-  });
-}
-async function changeImage(i,input){
-  const file=input.files&&input.files[0];if(!file)return;
-  if(!isToday()){alert("แก้ไขรูปได้เฉพาะวันที่ปัจจุบัน");input.value="";return}
-  try{const data=await compressImage(file);await db.ref(`${ROOT}/inventory/${i}/image`).set(data);inventory[i].image=data;baseInventory[i].image=data;renderManage();alert("บันทึกรูปเรียบร้อย")}
-  catch(e){alert("บันทึกรูปไม่สำเร็จ: "+e.message)}finally{input.value=""}
-}
-async function addItem(){
-  if(!isToday()){alert("เพิ่มสินค้าได้เฉพาะวันนี้");return}
-  const code=document.getElementById("newCode").value.trim(),name=document.getElementById("newName").value.trim(),unit=document.getElementById("newUnit").value.trim(),stock=Number.parseFloat(document.getElementById("newStock").value),file=document.getElementById("newImage").files[0];
-  if(!name||!unit||!Number.isFinite(stock)||stock<0){alert("กรอกชื่อ หน่วย และสต็อกให้ถูกต้อง");return}
-  const btn=document.querySelector('button[onclick="addItem()"]');btn.disabled=true;btn.textContent="กำลังบันทึก...";
-  try{
-    const image=file?await compressImage(file):"",item={code,name,category:document.getElementById("newCategory").value==="auto"?detectCategory(name):document.getElementById("newCategory").value,supplier:document.getElementById("newSupplier").value,orderDay:document.getElementById("newOrderDay").value,unit,stock,buyQty:0,usedToday:0,total7Days:stock,note:document.getElementById("newNote").value.trim(),image};
-    const updated=[...baseInventory,item];await db.ref(`${ROOT}/inventory`).set(updated);baseInventory=updated;inventory=updated.map(x=>({...x}));
-    ["newCode","newName","newUnit","newStock","newNote","newImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("newCategory").value="auto";renderManage();alert("เพิ่มสินค้าเรียบร้อย");
-  }catch(e){alert("เพิ่มสินค้าไม่สำเร็จ: "+e.message)}finally{btn.disabled=false;btn.textContent="บันทึกสินค้า"}
-}
-async function updateField(i,f,v){
-  if(!isToday()){alert("ดูข้อมูลย้อนหลังได้อย่างเดียว");renderManage();return}
-  const numeric=["stock","total7Days"].includes(f),value=numeric?Math.max(0,Number.parseFloat(v)||0):String(v).trim();inventory[i][f]=value;baseInventory[i][f]=value;
-  try{await db.ref(`${ROOT}/inventory/${i}/${f}`).set(value)}catch(e){alert("บันทึกไม่สำเร็จ: "+e.message)}
-}
-async function deleteItem(i){
-  if(!isToday()){alert("ลบสินค้าได้เฉพาะวันนี้");return}
-  if(!confirm(`ลบ "${inventory[i].name}" ใช่หรือไม่?`))return;
-  const old=baseInventory.map(x=>({...x}));baseInventory.splice(i,1);inventory=baseInventory.map(x=>({...x}));
-  try{await db.ref(`${ROOT}/inventory`).set(baseInventory);renderManage()}catch(e){baseInventory=old;inventory=old.map(x=>({...x}));alert("ลบไม่สำเร็จ: "+e.message)}
-}
-function detectCategory(name){
-  const s=String(name).toLowerCase();
-  if(["ผัก","เห็ด","กวางตุ้ง"].some(x=>s.includes(x)))return"ผัก";
-  if(["หมู","เนื้อ","ไก่","สามชั้น","กุ้ง"].some(x=>s.includes(x)))return"เนื้อสัตว์";
-  if(["เส้น","บะหมี่","วุ้นเส้น"].some(x=>s.includes(x)))return"เส้น";
-  if(s.includes("เต้าหู้"))return"เต้าหู้";
-  if(["เกี๊ยว","ลูกชิ้น","ปูอัด"].some(x=>s.includes(x)))return"อาหารแช่แข็ง";
-  if(["ซุป","น้ำจิ้ม","น้ำพริก"].some(x=>s.includes(x)))return"เครื่องปรุง/น้ำซุป";
-  return categories[0]||"อื่นๆ";
-}
-async function addPartner(){
-  const n=document.getElementById("newPartner").value.trim();if(!n||partners.includes(n)){alert("กรอกชื่อแหล่งซื้อใหม่");return}
-  partners.push(n);try{await db.ref(`${ROOT}/partners`).set(partners);document.getElementById("newPartner").value="";updateDropdowns()}catch(e){partners.pop();alert("เพิ่มไม่สำเร็จ: "+e.message)}
-}
-async function deletePartner(i){
-  if(partners.length<=1||!confirm(`ลบแหล่งซื้อ ${partners[i]}?`))return;
-  const old=[...partners];partners.splice(i,1);try{await db.ref(`${ROOT}/partners`).set(partners);updateDropdowns()}catch(e){partners=old;updateDropdowns();alert("ลบไม่สำเร็จ: "+e.message)}
-}
-async function addCategory(){
-  const n=document.getElementById("newCategoryName").value.trim();if(!n||categories.includes(n)){alert("กรอกชื่อหมวดหมู่ใหม่");return}
-  categories.push(n);try{await db.ref(`${ROOT}/categories`).set(categories);document.getElementById("newCategoryName").value="";updateDropdowns()}catch(e){categories.pop();alert("เพิ่มไม่สำเร็จ: "+e.message)}
-}
-
-function csvCell(v){return `"${String(v??"").replace(/"/g,'""')}"`}
-function downloadCsv(filename,rows){
-  const blob=new Blob(["\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function exportStockCsv(){
-  const rows=[["รหัส","สินค้า","หมวดหมู่","แหล่งซื้อ","วันสั่ง","หน่วย","คงเหลือ","ยอดใช้ 7 วัน","หมายเหตุ"]];
-  inventory.forEach(x=>rows.push([x.code,x.name,x.category,x.supplier,x.orderDay,x.unit,x.stock,x.total7Days,x.note]));
-  downloadCsv(`Stock_${document.getElementById("recordDate").value}.csv`,rows);
-}
-function exportOrderCsv(){
-  const sup=document.getElementById("orderSupplier").value,day=document.getElementById("orderDay").value,rows=[["รหัส","สินค้า","จำนวน","หน่วย","หมายเหตุ"]];
-  inventory.filter(x=>(!sup||x.supplier===sup)&&(day==="all"||x.orderDay===day)&&num(x.buyQty)>0).forEach(x=>rows.push([x.code,x.name,x.buyQty,x.unit,x.note]));
-  if(rows.length===1){alert("ไม่มีจำนวนสั่งซื้อ");return}downloadCsv(`Order_${document.getElementById("recordDate").value}.csv`,rows);
-}
-async function copyOrder(){
-  const sup=document.getElementById("orderSupplier").value,day=document.getElementById("orderDay").value,list=inventory.filter(x=>(!sup||x.supplier===sup)&&(day==="all"||x.orderDay===day)&&num(x.buyQty)>0);
-  if(!list.length){alert("ไม่มีจำนวนสั่งซื้อ");return}
-  const text=list.map(x=>`${x.code?x.code+" ":""}${x.name} ${x.buyQty} ${x.unit}`).join("\n");
-  try{
-    if(navigator.clipboard&&location.protocol==="https:")await navigator.clipboard.writeText(text);
-    else{const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
-    alert("คัดลอกรายการแล้ว ให้วางข้อความใน LINE");
-  }catch(e){alert("คัดลอกไม่สำเร็จ: "+e.message)}
-}
-function downloadTemplate(){downloadCsv("Malatang_Template.csv",[["รหัสสินค้า","ชื่อสินค้า","หมวดหมู่","แหล่งซื้อ","วันสั่งซื้อ","หน่วย","สต็อกตั้งต้น","หมายเหตุ"],["M01","เส้นหนุบจีน","เส้น","โกดังของเราเอง","วันจันทร์","ถุง",12,"แช่น้ำก่อนใช้"]])}
-function parseCsv(line){
-  const out=[];let value="",quoted=false;
-  for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&quoted){value+='"';i++}else if(c==='"')quoted=!quoted;else if(c===","&&!quoted){out.push(value);value=""}else value+=c}
-  out.push(value);return out.map(x=>x.trim());
-}
-async function importCsv(input){
-  const file=input.files&&input.files[0];if(!file)return;
-  try{
-    const text=(await file.text()).replace(/^\uFEFF/,""),lines=text.split(/\r?\n/).filter(Boolean);let count=0;
-    for(let i=1;i<lines.length;i++){
-      const c=parseCsv(lines[i]);if(!c[1])continue;const stock=Math.max(0,Number.parseFloat(c[6])||0);
-      baseInventory.push({code:c[0]||"",name:c[1],category:c[2]||detectCategory(c[1]),supplier:c[3]||partners[0],orderDay:c[4]||"ทุกวัน",unit:c[5]||"หน่วย",stock,buyQty:0,usedToday:0,total7Days:stock,note:c[7]||"",image:""});count++;
-    }
-    if(!count){alert("ไม่พบข้อมูลสำหรับนำเข้า");return}
-    await db.ref(`${ROOT}/inventory`).set(baseInventory);inventory=baseInventory.map(x=>({...x}));renderManage();alert(`นำเข้า ${count} รายการเรียบร้อย`);
-  }catch(e){alert("นำเข้าไม่สำเร็จ: "+e.message)}finally{input.value=""}
-}
-</script>
+  </script>
 </body>
 </html>
